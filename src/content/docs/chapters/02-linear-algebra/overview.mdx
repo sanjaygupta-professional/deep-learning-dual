@@ -1,0 +1,98 @@
+---
+title: Chapter 2 - Linear Algebra
+description: Essential linear algebra concepts for deep learning including vectors, matrices, eigen-decomposition, and singular value decomposition.
+---
+
+# Chapter 2: Linear Algebra
+
+## Overview
+
+Linear algebra forms the mathematical foundation of deep learning. This chapter covers the essential concepts needed to understand and implement neural networks, from basic vector operations to advanced matrix decompositions.
+
+## Key Operations Flow
+
+```mermaid
+flowchart TD
+    A["Scalars
+single numbers"] --> B["Vectors
+1D arrays"]
+    B --> C["Matrices
+2D arrays"]
+    C --> D["Tensors
+nD arrays"]
+
+    B --> |"operations"| E["Dot Products
+Norms"]
+    C --> |"operations"| F["Matrix Multiplication
+Inverses"]
+    D --> |"operations"| G["Tensor Operations
+Reshaping"]
+
+    C --> H["Eigendecomposition
+SVD"]
+    H --> I["PCA
+Dimensionality Reduction"]
+
+    style D fill:#4f46e5,color:#fff
+    style I fill:#10b981,color:#fff
+```
+
+## Core Concepts
+
+- **Scalars, Vectors, Matrices, Tensors**: The fundamental data structures in deep learning
+- **Matrix Multiplication**: The core computation in neural network layers
+- **Identity and Inverse Matrices**: Solving linear systems
+- **Eigen-decomposition**: Understanding linear transformations through principal components
+- **Singular Value Decomposition (SVD)**: Generalization of eigendecomposition for any matrix
+- **Moore-Penrose Pseudoinverse**: Computing least-squares solutions
+- **Trace and Determinant**: Matrix properties with geometric interpretations
+
+## The Linear Algebra of Neural Networks
+
+```mermaid
+flowchart LR
+    subgraph "Layer Computation"
+        A["Input x"] --> B["Matrix W"]
+        C["Bias b"] --> D["Linear Transform"]
+        B --> D
+        D --> E["Wx + b"]
+        E --> F["Activation sigma"]
+        F --> G["Output h"]
+    end
+
+    subgraph "Key Operations"
+        H["Matrix-Vector Mul"]
+        I["Matrix-Matrix Mul"]
+        J["Broadcast Addition"]
+    end
+
+    D -.-> H
+    E -.-> J
+
+    style G fill:#4f46e5,color:#fff
+```
+
+## Why This Matters for Deep Learning
+
+| Concept | Application in DL |
+|---------|-------------------|
+| Matrix multiplication | Forward pass through layers |
+| Dot products | Similarity measures, attention mechanisms |
+| Eigendecomposition | Principal Component Analysis, spectral methods |
+| SVD | Low-rank approximation, recommender systems |
+| Norms | Regularization, gradient clipping |
+
+## Related Concepts
+
+- [Neural Networks](/concepts/neural-networks/) - Where linear algebra comes to life
+- [Optimization](/concepts/optimization/) - Uses gradients from linear algebra
+- [PCA/Autoencoders](/concepts/autoencoders/) - Applications of SVD and eigendecomposition
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 2 - Linear Algebra](/read/02-linear-algebra) |
+| ↔️ Read Side-by-Side | [Chapter 2 - Side by Side](/side-by-side/02-linear-algebra) |
+| ⬅️ Previous | [Chapter 1 - Introduction](/chapters/01-introduction/overview/) |
+| ➡️ Next | [Chapter 3 - Probability](/chapters/03-probability/overview/) |

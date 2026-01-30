@@ -1,0 +1,496 @@
+/* ===========================
+   Starlight Custom CSS
+   Deep Learning Dual Companion
+   =========================== */
+
+/* Deep Learning color palette - Indigo/Purple theme */
+:root {
+  /* Primary accent - Indigo */
+  --sl-color-accent: #6366f1;
+  --sl-color-accent-low: rgba(99, 102, 241, 0.1);
+  --sl-color-accent-high: #4f46e5;
+  
+  /* Secondary accent - Purple */
+  --sl-color-secondary: #8b5cf6;
+  --sl-color-secondary-low: rgba(139, 92, 246, 0.1);
+  
+  /* Text colors */
+  --sl-color-text: #e0e0e0;
+  --sl-color-text-accent: #a5b4fc;
+  
+  /* Background colors */
+  --sl-color-bg: #0a0a0b;
+  --sl-color-bg-nav: #111113;
+  --sl-color-bg-sidebar: #0d0d0e;
+  
+  /* Border colors */
+  --sl-color-border: rgba(255, 255, 255, 0.08);
+  
+  /* Concept-specific colors for diagrams */
+  --dl-color-neural: #6366f1;
+  --dl-color-optimization: #10b981;
+  --dl-color-probability: #f59e0b;
+  --dl-color-linear: #ec4899;
+  --dl-color-regularization: #06b6d4;
+  
+  /* Typography */
+  --sl-font-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --sl-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ===========================
+   Mermaid Diagram Theming
+   =========================== */
+
+.mermaid {
+  background: transparent !important;
+}
+
+/* Mermaid node styling overrides */
+.mermaid .node rect,
+.mermaid .node circle,
+.mermaid .node ellipse,
+.mermaid .node polygon {
+  fill: rgba(99, 102, 241, 0.1) !important;
+  stroke: #6366f1 !important;
+  stroke-width: 1.5px !important;
+}
+
+.mermaid .node .label {
+  color: #e0e0e0 !important;
+  font-family: 'Instrument Sans', system-ui, sans-serif !important;
+}
+
+.mermaid .edgeLabel {
+  background: #111113 !important;
+  color: #a0a0a0 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.85rem !important;
+}
+
+.mermaid .edge-thickness-normal {
+  stroke: rgba(255, 255, 255, 0.3) !important;
+}
+
+.mermaid .edge-thickness-thick {
+  stroke: rgba(99, 102, 241, 0.6) !important;
+}
+
+.mermaid .arrowheadPath {
+  fill: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Flowchart specific */
+.mermaid .flowchart-link {
+  stroke: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Cluster/subgraph styling */
+.mermaid .cluster rect {
+  fill: rgba(255, 255, 255, 0.02) !important;
+  stroke: rgba(255, 255, 255, 0.1) !important;
+}
+
+.mermaid .cluster .label {
+  color: #888 !important;
+  font-size: 0.9rem !important;
+}
+
+/* Mindmap styling */
+.mermaid .mindmap-node {
+  fill: rgba(99, 102, 241, 0.15) !important;
+  stroke: #6366f1 !important;
+}
+
+.mermaid .mindmap-node text {
+  fill: #e0e0e0 !important;
+}
+
+/* Timeline styling */
+.mermaid .timeline-section {
+  fill: rgba(255, 255, 255, 0.02) !important;
+}
+
+.mermaid .timeline-section-title {
+  fill: #888 !important;
+}
+
+/* State diagram */
+.mermaid .state rect {
+  fill: rgba(99, 102, 241, 0.1) !important;
+  stroke: #6366f1 !important;
+}
+
+/* Sequence diagram */
+.mermaid .actor {
+  fill: rgba(255, 255, 255, 0.05) !important;
+  stroke: rgba(255, 255, 255, 0.2) !important;
+}
+
+.mermaid .actor-line {
+  stroke: rgba(255, 255, 255, 0.1) !important;
+}
+
+.mermaid .messageLine0,
+.mermaid .messageLine1 {
+  stroke: rgba(255, 255, 255, 0.4) !important;
+}
+
+.mermaid .messageText {
+  fill: #a0a0a0 !important;
+  font-family: 'Instrument Sans', system-ui, sans-serif !important;
+}
+
+/* ===========================
+   Custom Callouts
+   =========================== */
+
+/* Concept box */
+.concept-box {
+  border-left: 4px solid var(--sl-color-accent);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  background: var(--sl-color-accent-low);
+  border-radius: 0 8px 8px 0;
+}
+
+.concept-box-title {
+  font-weight: 600;
+  color: var(--sl-color-text-accent);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Math highlight box */
+.math-box {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+}
+
+.math-box-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Code/algorithm box */
+.algorithm-box {
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  background: rgba(16, 185, 129, 0.05);
+  border-radius: 8px;
+}
+
+.algorithm-box-title {
+  font-weight: 600;
+  color: #10b981;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* ===========================
+   Quote Styling
+   =========================== */
+
+blockquote {
+  font-style: italic;
+  border-left: 3px solid var(--sl-color-accent);
+  padding-left: 1.25rem;
+  margin: 2rem 0;
+  color: #a0a0a0;
+}
+
+blockquote p {
+  margin: 0;
+}
+
+blockquote cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-style: normal;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+blockquote cite::before {
+  content: '— ';
+}
+
+/* ===========================
+   Link Styling
+   =========================== */
+
+.sl-markdown-content a {
+  color: #818cf8;
+  text-decoration: underline;
+  text-decoration-color: rgba(129, 140, 248, 0.3);
+  text-underline-offset: 0.2em;
+  transition: all 0.15s ease;
+}
+
+.sl-markdown-content a:hover {
+  color: #a5b4fc;
+  text-decoration-color: rgba(165, 180, 252, 0.6);
+}
+
+/* ===========================
+   Code Blocks
+   =========================== */
+
+.sl-markdown-content pre {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+
+.sl-markdown-content code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9em;
+}
+
+.sl-markdown-content :not(pre) > code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  color: #c4b5fd;
+}
+
+/* ===========================
+   Table Styling
+   =========================== */
+
+.sl-markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+}
+
+.sl-markdown-content th,
+.sl-markdown-content td {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.sl-markdown-content th {
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 600;
+  color: #f5f5f5;
+}
+
+.sl-markdown-content tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ===========================
+   Card Grid Enhancements
+   =========================== */
+
+.starlight-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+}
+
+.starlight-card:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ===========================
+   Badge Styling
+   =========================== */
+
+.sl-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.sl-badge.primary {
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+}
+
+.sl-badge.success {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.sl-badge.warning {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+/* ===========================
+   Aside/Callout Styling
+   =========================== */
+
+.sl-aside {
+  border-radius: 8px;
+}
+
+.sl-aside.note {
+  border-color: rgba(99, 102, 241, 0.4);
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.sl-aside.tip {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.sl-aside.caution {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.sl-aside.danger {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+/* ===========================
+   Sidebar Enhancements
+   =========================== */
+
+.sl-sidebar-content {
+  background: var(--sl-color-bg-sidebar);
+}
+
+.sl-sidebar-item {
+  font-size: 0.9rem;
+}
+
+.sl-sidebar-item a {
+  color: #888;
+  transition: all 0.15s ease;
+}
+
+.sl-sidebar-item a:hover {
+  color: #f5f5f5;
+}
+
+.sl-sidebar-item[data-current="true"] a {
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.1);
+}
+
+/* ===========================
+   Navigation / Pagination
+   =========================== */
+
+.sl-pagination a {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+}
+
+.sl-pagination a:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+/* ===========================
+   Hero Section
+   =========================== */
+
+.hero {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.05) 0%, transparent 100%);
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+}
+
+/* ===========================
+   Search Styling
+   =========================== */
+
+.sl-search input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.sl-search input:focus {
+  border-color: rgba(99, 102, 241, 0.5);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* ===========================
+   Footer
+   =========================== */
+
+.sl-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ===========================
+   Keyboard Shortcuts
+   =========================== */
+
+kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ===========================
+   Scrollbars
+   =========================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+/* ===========================
+   Print Styles
+   =========================== */
+
+@media print {
+  .sl-sidebar,
+  .sl-search,
+  .sl-on-this-page,
+  .sl-footer {
+    display: none !important;
+  }
+  
+  .sl-markdown-content {
+    max-width: 100% !important;
+  }
+}

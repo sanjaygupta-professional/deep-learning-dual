@@ -1,0 +1,599 @@
+---
+// Side-by-Side Reader Page
+// IMPORTANT: Use `render` from 'astro:content' (Astro 5 API).
+// Do NOT call entry.render() — that is Astro 4 and will fail with glob loader.
+import { getCollection, render } from 'astro:content';
+import ReaderLayout from '../../../layouts/ReaderLayout.astro';
+
+export async function getStaticPaths() {
+  const chapters = await getCollection('original');
+  const docs = await getCollection('docs');
+  const sorted = [...chapters].sort((a, b) => a.data.chapter - b.data.chapter);
+
+  return sorted.map((entry, i) => {
+    const slug = entry.data.slug;
+    // Find matching companion doc whose id starts with "chapters/<slug>/"
+    const companionDocs = docs.filter(d => d.id.startsWith(`chapters/${slug}`));
+    const companionEntry =
+      companionDocs.find(d => d.id.includes('overview')) ??
+      companionDocs[0] ?? null;
+
+    return {
+      params: { slug },
+      props: {
+        entry,
+        companionEntry,
+        prevChapter: i > 0
+          ? { slug: sorted[i - 1].data.slug, title: sorted[i - 1].data.title, chapter: sorted[i - 1].data.chapter }
+          : null,
+        nextChapter: i < sorted.length - 1
+          ? { slug: sorted[i + 1].data.slug, title: sorted[i + 1].data.title, chapter: sorted[i + 1].data.chapter }
+          : null,
+        allChapters: sorted.map(c => ({
+          slug: c.data.slug, title: c.data.title, chapter: c.data.chapter,
+        })),
+      },
+    };
+  });
+}
+
+const { entry, companionEntry, prevChapter, nextChapter, allChapters } = Astro.props;
+const { Content: OriginalContent } = await render(entry);
+const CompanionContent = companionEntry ? (await render(companionEntry)).Content : null;
+
+const bookTitle = 'Deep Learning';
+---
+
+<ReaderLayout
+  title={entry.data.title}
+  bookTitle={bookTitle}
+  chapterSlug={entry.data.slug}
+  mode="side-by-side"
+  prevChapter={prevChapter}
+  nextChapter={nextChapter}
+  allChapters={allChapters}
+>
+  <!-- Mobile: Tab toggle -->
+  <div class="mobile-tabs" role="tablist" aria-label="Reading panels">
+    <button class="mobile-tab active" data-panel="original" role="tab" aria-selected="true" aria-controls="panelOriginal" id="tabOriginal">
+      <span class="tab-icon">&#x1f4d6;</span>
+      <span class="tab-label">Original</span>
+    </button>
+    <button class="mobile-tab" data-panel="companion" role="tab" aria-selected="false" aria-controls="panelCompanion" id="tabCompanion">
+      <span class="tab-icon">&#x1f4ca;</span>
+      <span class="tab-label">Companion</span>
+    </button>
+  </div>
+
+  <!-- Split-pane container -->
+  <div class="split-reader" id="splitReader">
+    <div class="split-panel panel-original" id="panelOriginal" role="tabpanel" aria-labelledby="tabOriginal">
+      <article class="original-content">
+        <OriginalContent />
+      </article>
+    </div>
+
+    <div class="divider" id="divider" role="separator" aria-label="Resize panels" tabindex="0">
+      <div class="divider-handle"></div>
+      <div class="divider-tooltip">Drag to resize</div>
+    </div>
+
+    <div class="split-panel panel-companion" id="panelCompanion" role="tabpanel" aria-labelledby="tabCompanion">
+      {CompanionContent ? (
+        <article class="companion-content">
+          <CompanionContent />
+        </article>
+      ) : (
+        <div class="companion-placeholder">
+          <div class="placeholder-icon">&#x1f4cb;</div>
+          <p class="placeholder-title">Companion content coming soon</p>
+          <p class="placeholder-desc">Visual diagrams and chapter summary will appear here.</p>
+          <a href={`/chapters/${entry.data.slug}/overview/`} class="placeholder-link">
+            View companion overview &rarr;
+          </a>
+        </div>
+      )}
+    </div>
+  </div>
+
+  <!-- Draggable divider script -->
+  <script>
+    (function() {
+      const divider = document.getElementById('divider');
+      const container = document.getElementById('splitReader');
+      const panelOriginal = document.getElementById('panelOriginal');
+      const panelCompanion = document.getElementById('panelCompanion');
+      let isDragging = false;
+
+      // Check if we're on mobile
+      const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+      if (!isMobile && divider && container && panelOriginal && panelCompanion) {
+        // Mouse events
+        divider.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          document.body.style.cursor = 'col-resize';
+          document.body.style.userSelect = 'none';
+          divider.classList.add('dragging');
+          e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', (e) => {
+          if (!isDragging || !container) return;
+          const rect = container.getBoundingClientRect();
+          const pct = ((e.clientX - rect.left) / rect.width) * 100;
+          const clamped = Math.max(20, Math.min(80, pct));
+          container.style.gridTemplateColumns = `${clamped}% 6px ${100 - clamped}%`;
+        });
+
+        document.addEventListener('mouseup', () => {
+          if (isDragging) {
+            isDragging = false;
+            document.body.style.cursor = '';
+            document.body.style.userSelect = '';
+            divider.classList.remove('dragging');
+          }
+        });
+
+        // Touch support for mobile/tablet
+        divider.addEventListener('touchstart', (e) => {
+          isDragging = true;
+          divider.classList.add('dragging');
+          e.preventDefault();
+        }, { passive: false });
+
+        document.addEventListener('touchmove', (e) => {
+          if (!isDragging || !container) return;
+          const touch = e.touches[0];
+          const rect = container.getBoundingClientRect();
+          const pct = ((touch.clientX - rect.left) / rect.width) * 100;
+          const clamped = Math.max(20, Math.min(80, pct));
+          container.style.gridTemplateColumns = `${clamped}% 6px ${100 - clamped}%`;
+        }, { passive: true });
+
+        document.addEventListener('touchend', () => {
+          if (isDragging) {
+            isDragging = false;
+            divider.classList.remove('dragging');
+          }
+        });
+
+        // Keyboard support for accessibility
+        divider.addEventListener('keydown', (e) => {
+          const currentStyle = window.getComputedStyle(container);
+          const currentCols = currentStyle.gridTemplateColumns.split(' ');
+          let currentPct = parseFloat(currentCols[0]);
+          
+          if (e.key === 'ArrowLeft') {
+            currentPct = Math.max(20, currentPct - 5);
+            container.style.gridTemplateColumns = `${currentPct}% 6px ${100 - currentPct}%`;
+            e.preventDefault();
+          } else if (e.key === 'ArrowRight') {
+            currentPct = Math.min(80, currentPct + 5);
+            container.style.gridTemplateColumns = `${currentPct}% 6px ${100 - currentPct}%`;
+            e.preventDefault();
+          }
+        });
+      }
+
+      // Mobile tab toggle
+      const tabs = document.querySelectorAll('.mobile-tab');
+      const originalPanel = document.getElementById('panelOriginal');
+      const companionPanel = document.getElementById('panelCompanion');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+
+          const panel = tab.dataset.panel;
+          if (panel === 'original') {
+            originalPanel?.classList.add('mobile-active');
+            companionPanel?.classList.remove('mobile-active');
+          } else {
+            companionPanel?.classList.add('mobile-active');
+            originalPanel?.classList.remove('mobile-active');
+          }
+        });
+      });
+
+      // Initialize mobile state
+      if (window.innerWidth < 768) {
+        originalPanel?.classList.add('mobile-active');
+      }
+
+      // Handle resize to reset layout
+      let resizeTimeout: number;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = window.setTimeout(() => {
+          const newIsMobile = window.innerWidth < 768;
+          if (!newIsMobile && container) {
+            // Reset to 50/50 on desktop
+            container.style.gridTemplateColumns = '';
+          }
+        }, 100);
+      });
+    })();
+  </script>
+</ReaderLayout>
+
+<style>
+  /* Split-pane layout */
+  .split-reader {
+    display: grid;
+    grid-template-columns: 1fr 6px 1fr;
+    height: calc(100vh - 60px - 60px); /* Subtract topbar + footer + padding */
+    overflow: hidden;
+    background: #0a0a0b;
+  }
+
+  .split-panel {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 2rem;
+  }
+
+  /* Custom scrollbar */
+  .split-panel::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .split-panel::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .split-panel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+
+  .split-panel::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .panel-original {
+    background: #0a0a0b;
+  }
+
+  .panel-companion {
+    background: #111113;
+  }
+
+  /* Divider */
+  .divider {
+    background: rgba(255, 255, 255, 0.06);
+    cursor: col-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+    position: relative;
+  }
+
+  .divider:hover {
+    background: rgba(99, 102, 241, 0.3);
+  }
+
+  .divider.dragging {
+    background: rgba(99, 102, 241, 0.5);
+  }
+
+  .divider-handle {
+    width: 2px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 1px;
+    transition: all 0.15s ease;
+  }
+
+  .divider:hover .divider-handle,
+  .divider.dragging .divider-handle {
+    background: rgba(99, 102, 241, 0.8);
+    height: 64px;
+  }
+
+  .divider-tooltip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 0.4rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .divider:hover .divider-tooltip {
+    opacity: 1;
+  }
+
+  /* Original text styling in split view */
+  .original-content {
+    max-width: 60ch;
+    margin: 0 auto;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: #e0e0e0;
+  }
+
+  .original-content :global(h1) {
+    font-size: 1.85rem;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    color: #f5f5f5;
+    line-height: 1.35;
+  }
+
+  .original-content :global(h2) {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    color: #f5f5f5;
+  }
+
+  .original-content :global(h3) {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+    color: #e8e8e8;
+  }
+
+  .original-content :global(p) {
+    margin-bottom: 1rem;
+    text-indent: 1.5rem;
+  }
+
+  .original-content :global(p:first-of-type) {
+    text-indent: 0;
+  }
+
+  .original-content :global(blockquote) {
+    border-left: 3px solid rgba(99, 102, 241, 0.5);
+    padding-left: 1.25rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: #a0a0a0;
+  }
+
+  .original-content :global(blockquote p) {
+    text-indent: 0;
+  }
+
+  .original-content :global(code) {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.15em 0.35em;
+    border-radius: 3px;
+    color: #c4b5fd;
+  }
+
+  .original-content :global(pre) {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 1.25rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .original-content :global(pre code) {
+    background: none;
+    padding: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  /* Companion content styling in split view */
+  .companion-content {
+    max-width: 60ch;
+    margin: 0 auto;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #d0d0d0;
+  }
+
+  .companion-content :global(h1) {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #f5f5f5;
+  }
+
+  .companion-content :global(h2) {
+    font-size: 1.25rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    color: #f5f5f5;
+  }
+
+  .companion-content :global(h3) {
+    font-size: 1.05rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #e8e8e8;
+  }
+
+  .companion-content :global(p) {
+    margin-bottom: 1rem;
+  }
+
+  .companion-content :global(.mermaid) {
+    margin: 1.5rem 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .companion-content :global(ul, ol) {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .companion-content :global(li) {
+    margin-bottom: 0.4rem;
+  }
+
+  .companion-content :global(a) {
+    color: #818cf8;
+    text-decoration: none;
+  }
+
+  .companion-content :global(a:hover) {
+    text-decoration: underline;
+  }
+
+  /* Placeholder for missing companion content */
+  .companion-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 400px;
+    color: #666;
+    text-align: center;
+    gap: 0.75rem;
+    padding: 2rem;
+  }
+
+  .placeholder-icon {
+    font-size: 3rem;
+    opacity: 0.5;
+    margin-bottom: 0.5rem;
+  }
+
+  .placeholder-title {
+    font-size: 1.1rem;
+    color: #888;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .placeholder-desc {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0;
+  }
+
+  .placeholder-link {
+    color: #6366f1;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+
+  .placeholder-link:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: rgba(99, 102, 241, 0.5);
+  }
+
+  /* Mobile tabs */
+  .mobile-tabs {
+    display: none;
+    gap: 0;
+    background: #111113;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mobile-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem;
+    background: none;
+    border: none;
+    color: #666;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-tab:hover {
+    color: #888;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .mobile-tab.active {
+    color: #f5f5f5;
+    border-bottom-color: #6366f1;
+    background: rgba(99, 102, 241, 0.05);
+  }
+
+  .tab-icon {
+    font-size: 1rem;
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 768px) {
+    .mobile-tabs {
+      display: flex;
+    }
+
+    .split-reader {
+      display: block;
+      height: calc(100vh - 60px - 60px - 48px); /* Subtract tabs too */
+    }
+
+    .divider {
+      display: none;
+    }
+
+    .split-panel {
+      display: none;
+      height: 100%;
+      padding: 1.5rem;
+    }
+
+    .split-panel.mobile-active {
+      display: block;
+    }
+
+    .original-content {
+      font-size: 1rem;
+    }
+
+    .companion-content {
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .split-panel {
+      padding: 1rem;
+    }
+
+    .original-content {
+      font-size: 0.95rem;
+    }
+
+    .mobile-tab {
+      padding: 0.75rem;
+      font-size: 0.85rem;
+    }
+  }
+</style>

@@ -1,0 +1,138 @@
+---
+title: Chapter 19 - Approximate Inference
+description: Variational inference, expectation propagation, and methods for computing posterior distributions in complex probabilistic models.
+---
+
+# Chapter 19: Approximate Inference
+
+## Overview
+
+Exact inference in probabilistic models is often computationally intractable. This chapter covers approximate inference methods—principled techniques for estimating posterior distributions and marginal probabilities when exact computation is impossible.
+
+## Approximate Inference Methods
+
+```mermaid
+flowchart TD
+    A["Inference Problem
+p(h|v)"] --> B["Deterministic"]
+    A --> C["Stochastic"]
+
+    B --> D["Variational Inference"]
+    B --> E["Expectation Propagation"]
+    B --> F["Loopy Belief Propagation"]
+
+    C --> G["MCMC Sampling"]
+
+    D --> D1["Optimize variational
+distribution"]
+    E --> E2["Moment matching"]
+    F --> F3["Iterative message
+passing"]
+
+    style A fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **Variational Inference**: Optimization-based approximation
+- **Mean Field**: Simplest variational approximation
+- **Structured Variational**: Preserving some dependencies
+- **Expectation Propagation**: Moment matching approach
+- **Loopy Belief Propagation**: Iterative message passing
+- **Learning with Inference**: Expectation-Maximization and variants
+
+## Variational Inference Framework
+
+```mermaid
+flowchart TD
+    A["True Posterior
+p(h|v)"] --> B{"Intractable"}
+    B --> C["Variational Family
+q(h|phi)"]
+    C --> D["Minimize KL(q||p)"]
+    D --> E["Maximize ELBO"]
+
+    F["ELBO"] --> F1["E_q[log p(v,h)]"]
+    F --> F2["- E_q[log q(h)]"]
+
+    G["Optimization"] --> H["Coordinate ascent"]
+    G --> I["Gradient-based"]
+
+    style D fill:#4f46e5,color:#fff
+    style E fill:#10b981,color:#fff
+```
+
+## Mean Field Approximation
+
+```mermaid
+flowchart TD
+    A["Full Joint
+q(h) = q(h1,h2,...)"] --> B["Factorized
+q(h) = product_i q(hi)"]
+
+    B --> C["Update each factor
+given others"]
+    C --> D["Coordinate ascent
+on ELBO"]
+
+    E["Update Rule"] --> F["q(hi) proportional to
+exp(E_other[log p(v,h)])"]
+
+    G["Limitations"] --> G1["Misses
+correlations"]
+    G --> G2["Underestimates
+variance"]
+
+    style B fill:#4f46e5,color:#fff
+    style F fill:#10b981,color:#fff
+```
+
+## Inference Method Comparison
+
+| Method | Type | Best For |
+|--------|------|----------|
+| Mean Field | Variational | Simple dependencies |
+| Structured MF | Variational | Known structure |
+| EP | Deterministic | Exponential family |
+| Loopy BP | Message passing | Tree-like graphs |
+| Gibbs | MCMC | Structured conditionals |
+| VI with NN | Amortized | Fast test-time inference |
+
+## Amortized Inference
+
+```mermaid
+flowchart LR
+    A["Variational
+Autoencoder"] --> B["Inference Network
+q(z|x; phi)"]
+    A --> C["Generative Model
+p(x|z; theta)"]
+
+    D["Amortization"] --> E["One forward pass
+per datapoint"]
+    D --> F["vs. optimization
+per datapoint"]
+
+    G["Benefits"] --> G1["Fast inference"]
+    G --> G2["Shared parameters"]
+    G --> G3["Scalable"]
+
+    style B fill:#4f46e5,color:#fff
+    style C fill:#10b981,color:#fff
+```
+
+## Related Concepts
+
+- [Monte Carlo Methods](/chapters/17-monte-carlo/overview/) - Stochastic alternative
+- [Deep Generative Models](/chapters/20-deep-generative/overview/) - Use VI
+- [Autoencoders](/concepts/autoencoders/) - VAEs use amortized inference
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 19 - Approximate Inference](/read/19-approximate-inference) |
+| ↔️ Read Side-by-Side | [Chapter 19 - Side by Side](/side-by-side/19-approximate-inference) |
+| ⬅️ Previous | [Chapter 18 - Partition Function](/chapters/18-partition-function/overview/) |
+| ➡️ Next | [Chapter 20 - Deep Generative Models](/chapters/20-deep-generative/overview/) |

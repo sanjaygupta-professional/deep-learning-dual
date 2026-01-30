@@ -1,0 +1,140 @@
+---
+title: Chapter 10 - Sequence Modeling - Recurrent and Recursive Nets
+description: RNNs, LSTM, GRU, bidirectional and deep architectures, sequence-to-sequence models, and applications in NLP and speech.
+---
+
+# Chapter 10: Sequence Modeling: Recurrent and Recursive Nets
+
+## Overview
+
+Recurrent Neural Networks (RNNs) extend neural networks to sequential data by maintaining hidden state across time steps. This chapter covers RNNs, their advanced variants (LSTM, GRU), and architectures for complex sequence tasks.
+
+## RNN Architecture
+
+```mermaid
+flowchart TD
+    A["Input x_t"] --> B["RNN Cell"]
+    C["Hidden h_t-1"] --> B
+    B --> D["Hidden h_t"]
+    B --> E["Output y_t"]
+    D --> F["Next Time Step"]
+
+    subgraph "RNN Cell Computation"
+        G["h_t = tanh(Wh * h_t-1 + Wx * x_t + b)"]
+    end
+
+    H["Same parameters
+    at each step"] -.-> B
+
+    style B fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **Recurrent Connections**: Weight sharing across time steps
+- **Vanishing Gradients**: Why simple RNNs struggle with long sequences
+- **LSTM**: Long Short-Term Memory with gating mechanisms
+- **GRU**: Gated Recurrent Unit - simplified LSTM
+- **Bidirectional RNNs**: Using future context
+- **Encoder-Decoder**: Sequence-to-sequence architectures
+- **Recursive Networks**: Tree-structured computation
+
+## The Vanishing Gradient Problem
+
+```mermaid
+flowchart TD
+    A["Backprop Through Time"] --> B["Multiply gradients
+    at each step"]
+    B --> C{"Weight matrix
+    eigenvalues"}
+    C -->|"< 1"| D["Vanishing
+    Gradient"]
+    C -->|"> 1"| E["Exploding
+    Gradient"]
+
+    D --> F["Long-term
+    dependencies lost"]
+    E --> G["Gradient
+    clipping needed"]
+
+    style D fill:#ef4444,color:#fff
+    style E fill:#ef4444,color:#fff
+```
+
+## LSTM: The Solution
+
+```mermaid
+flowchart TD
+    A["Input x_t"] --> B["LSTM Cell"]
+    C["Prev Hidden"] --> B
+    D["Prev Cell State"] --> B
+
+    B --> E["Forget Gate
+    f_t = sigmoid(Wf * concat(h_t-1, x_t))"]
+    B --> F["Input Gate
+    i_t = sigmoid(Wi * concat(h_t-1, x_t))"]
+    B --> G["Output Gate
+    o_t = sigmoid(Wo * concat(h_t-1, x_t))"]
+
+    E --> H["Cell State Update
+    C_t = f_t * C_t-1 + i_t * C_cand"]
+    G --> I["Hidden State
+    h_t = o_t * tanh(C_t)"]
+
+    H -.-> |"additive updates
+    prevent vanishing"| J["Preserve long-term
+    memory"]
+
+    style B fill:#4f46e5,color:#fff
+    style H fill:#10b981,color:#fff
+```
+
+## RNN Variants
+
+| Variant | Key Feature | Best For |
+|---------|-------------|----------|
+| Simple RNN | Basic recurrence | Short sequences |
+| LSTM | Forget/Input/Output gates | Long sequences |
+| GRU | Reset/Update gates | Faster training |
+| Bidirectional | Forward + Backward | Context needed |
+| Deep RNN | Stacked layers | Complex patterns |
+
+## Encoder-Decoder Architecture
+
+```mermaid
+flowchart LR
+    subgraph "Encoder"
+        A["Input Seq"] --> B["RNN"]
+        B --> C["Context Vector"]
+    end
+
+    subgraph "Decoder"
+        C --> D["RNN"]
+        D --> E["Output Seq"]
+        E -.-> |"feedback"| D
+    end
+
+    F["Applications"] --> F1["Machine Translation"]
+    F --> F2["Summarization"]
+    F --> F3["Speech Recognition"]
+
+    style C fill:#4f46e5,color:#fff
+    style B fill:#10b981,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Related Concepts
+
+- [RNN](/concepts/rnn/) - Core concept page
+- [Optimization](/concepts/optimization/) - Training challenges
+- [Deep Generative Models](/concepts/generative-models/) - Language models
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| Read Original | [Chapter 10 - Sequence Modeling](/read/10-rnn) |
+| Read Side-by-Side | [Chapter 10 - Side by Side](/side-by-side/10-rnn) |
+| Previous | [Chapter 9 - CNNs](/chapters/09-cnn/overview/) |
+| Next | [Chapter 11 - Practical Methodology](/chapters/11-practical-methodology/overview/) |

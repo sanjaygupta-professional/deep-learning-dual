@@ -1,0 +1,121 @@
+---
+title: Representation Learning
+description: Automatically discovering features and representations from raw data, the core paradigm that enables deep learning to work across diverse domains.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Representation Learning
+
+## What Is Representation Learning?
+
+Representation learning is the automatic discovery of features and representations from raw data. Instead of manually engineering features, deep learning models learn hierarchical representations that capture increasingly abstract concepts.
+
+## The Representation Learning Paradigm
+
+```mermaid
+flowchart TD
+    A["Raw Data"] --> B["Learned Features"]
+    B --> C["Task Prediction"]
+
+    D["Traditional ML"] -.-> |"hand-crafted"| E["Fixed Features"]
+    D --> F["Limited Transfer"]
+
+    G["Deep Learning"] -.-> |"learned"| H["Adaptive Features"]
+    G --> I["Transferable
+    Hierarchical"]
+
+    style B fill:#4f46e5,color:#fff
+    style H fill:#10b981,color:#fff
+```
+
+## Hierarchical Representations
+
+```mermaid
+flowchart TD
+    A["Raw Input"] --> B["Layer 1
+    Low-level features"]
+    B --> C["Layer 2
+    Mid-level patterns"]
+    C --> D["Layer 3
+    High-level concepts"]
+    D --> E["Layer 4+
+    Semantic meaning"]
+
+    F["Vision Example"] --> F1["Edges"] --> F2["Textures"] --> F3["Shapes"] --> F4["Objects"]
+
+    style B fill:#dbeafe
+    style C fill:#bfdbfe
+    style D fill:#93c5fd
+    style E fill:#4f46e5,color:#fff
+```
+
+## Key Principles
+
+<CardGrid>
+  <Card title="Distributed Representations" icon="share-2">
+    Concepts are represented by patterns of activation across many neurons, enabling exponential expressive power.
+  </Card>
+  <Card title="Compositionality" icon="layers">
+    Simple features compose to create complex concepts, enabling generalization to unseen combinations.
+  </Card>
+  <Card title="Disentanglement" icon="unlink">
+    Separating independent factors of variation (pose, lighting, identity) for interpretable control.
+  </Card>
+</CardGrid>
+
+## Transfer Learning
+
+```mermaid
+flowchart LR
+    A["Source Task
+    Lots of Data"] --> B["Pretrain"]
+    B --> C["Learned Representations"]
+
+    D["Target Task
+    Limited Data"] --> E["Initialize with Pretrained"]
+    C --> E
+
+    E --> F["Fine-tune"]
+    F --> G["Final Model"]
+
+    H["Benefits"] --> H1["Less data needed"]
+    H --> H2["Faster convergence"]
+    H --> H3["Better generalization"]
+
+    style C fill:#4f46e5,color:#fff
+    style F fill:#10b981,color:#fff
+```
+
+## Learning Paradigms
+
+| Paradigm | Supervision | Goal |
+|----------|-------------|------|
+| Supervised | Labels | Task-specific features |
+| Self-Supervised | Derived labels | General features |
+| Unsupervised | None | Structure discovery |
+| Semi-Supervised | Partial labels | Leverage unlabeled data |
+
+## Why Deep Learning Works
+
+```mermaid
+flowchart TD
+    A["Deep Learning Success"] --> B["Learned Hierarchy"]
+    A --> C["End-to-End Training"]
+    A --> D["Scalability"]
+
+    B --> B1["Abstract concepts
+    from raw data"]
+    C --> C2["Optimize jointly
+    for task"]
+    D --> D3["More data + compute
+    leads to better results"]
+
+    style A fill:#4f46e5,color:#fff
+```
+
+## Related Chapters
+
+- [Chapter 15: Representation Learning](/chapters/15-representation-learning/overview/)
+- [Chapter 1: Introduction](/chapters/01-introduction/overview/)
+- [Chapter 13: Linear Factor Models](/chapters/13-linear-factor-models/overview/)

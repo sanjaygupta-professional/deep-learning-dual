@@ -1,0 +1,102 @@
+---
+title: Convolutional Neural Networks
+description: CNNs leverage spatial structure through convolution operations, parameter sharing, and pooling for efficient visual feature learning.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Convolutional Neural Networks (CNNs)
+
+## What Are CNNs?
+
+Convolutional Neural Networks are specialized neural networks designed for processing grid-like data such as images. They use convolution operations instead of general matrix multiplication, exploiting spatial locality and parameter sharing.
+
+## The Convolution Operation
+
+```mermaid
+flowchart LR
+    A["Input Feature Map"] --> B["Filter Kernel"]
+    B --> C["Slide and Dot Product"]
+    C --> D["Output Feature Map"]
+
+    E["Parameters Shared"] -.-> |"same kernel
+    everywhere"| B
+
+    style B fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Key Properties
+
+<CardGrid>
+  <Card title="Sparse Interactions" icon="layout-grid">
+    Each output unit connects only to local input regions, not all inputs.
+  </Card>
+  <Card title="Parameter Sharing" icon="share-2">
+    Same filter applied across all spatial positions dramatically reduces parameters.
+  </Card>
+  <Card title="Equivariance" icon="move">
+    Translation in input produces corresponding translation in output.
+  </Card>
+</CardGrid>
+
+## CNN Architecture
+
+```mermaid
+flowchart LR
+    A["Input Image"] --> B["Conv Layer"]
+    B --> C["ReLU"]
+    C --> D["Pooling"]
+    D --> E["Conv Layer"]
+    E --> F["ReLU"]
+    F --> G["Pooling"]
+    G --> H["Fully Connected"]
+    H --> I["Output"]
+
+    style B fill:#4f46e5,color:#fff
+    style D fill:#4f46e5,color:#fff
+    style I fill:#10b981,color:#fff
+```
+
+## Pooling Operations
+
+| Pooling Type | Operation | Purpose |
+|--------------|-----------|---------|
+| Max Pooling | Take maximum value | Translation invariance |
+| Average Pooling | Take mean value | Smooth features |
+| Global Pooling | Pool entire feature map | Final representation |
+
+## Hierarchical Feature Learning
+
+```mermaid
+flowchart TD
+    A["Input Image"] --> B["Layer 1
+    Edges, colors"]
+    B --> C["Layer 2
+    Textures, patterns"]
+    C --> D["Layer 3
+    Shapes, parts"]
+    D --> E["Layer 4+
+    Objects, concepts"]
+
+    F["Deeper layers"] -.-> |"more abstract"| G["Hierarchical
+    representation"]
+
+    style B fill:#dbeafe
+    style C fill:#bfdbfe
+    style D fill:#93c5fd
+    style E fill:#4f46e5,color:#fff
+```
+
+## Modern CNN Components
+
+- **Residual Connections**: Skip connections to enable very deep networks
+- **Batch Normalization**: Normalize activations for stable training
+- **Dilated Convolutions**: Expand receptive field without increasing parameters
+- **Separable Convolutions**: Factor standard convolution for efficiency
+
+## Related Chapters
+
+- [Chapter 9: Convolutional Networks](/chapters/09-cnn/overview/)
+- [Chapter 6: Deep Feedforward Networks](/chapters/06-deep-feedforward/overview/)
+- [Chapter 11: Practical Methodology](/chapters/11-practical-methodology/overview/)

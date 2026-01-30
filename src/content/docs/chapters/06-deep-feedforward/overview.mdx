@@ -1,0 +1,112 @@
+---
+title: Chapter 6 - Deep Feedforward Networks
+description: The foundational neural network architecture including layers, activation functions, output units, loss functions, and backpropagation basics.
+---
+
+# Chapter 6: Deep Feedforward Networks
+
+## Overview
+
+Deep feedforward networks, also known as multilayer perceptrons (MLPs), are the quintessential deep learning models. This chapter presents the complete architecture: how information flows forward through layers of computations to produce predictions.
+
+## Feedforward Architecture
+
+```mermaid
+flowchart LR
+    A["Input x"] --> B["Hidden Layer 1
+    h1 = sigma(W1*x + b1)"]
+    B --> C["Hidden Layer 2
+    h2 = sigma(W2*h1 + b2)"]
+    C --> D["..."]
+    D --> E["Output Layer
+    y = g(WL*hL-1 + bL)"]
+
+    subgraph "Each Layer"
+        F["Linear Transform"]
+        G["Activation Function"]
+    end
+
+    style B fill:#4f46e5,color:#fff
+    style C fill:#4f46e5,color:#fff
+    style E fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **Why Deep?**: Compositional representations exponentially more efficient than shallow
+- **Activation Functions**: Introducing non-linearity - ReLU, sigmoid, tanh
+- **Output Units**: Matching architecture to task - linear, sigmoid, softmax
+- **Hidden Units**: Design choices for intermediate representations
+- **Architecture Design**: Width vs depth tradeoffs
+- **Back-Propagation**: Computing gradients efficiently
+
+## Activation Functions Comparison
+
+```mermaid
+flowchart TD
+    A["Activation Functions"] --> B["ReLU
+    max(0,x)"]
+    A --> C["Sigmoid
+    1/(1+exp(-x))"]
+    A --> D["Tanh
+    tanh(x)"]
+    A --> E["Leaky ReLU
+    max(ax,x)"]
+
+    B --> B1["No vanishing grad
+    Fast computation"]
+    B --> B2["Dying ReLU issue"]
+
+    C --> C1["Smooth and bounded"]
+    C --> C2["Vanishing gradients"]
+
+    D --> D1["Zero-centered"]
+    D --> D2["Vanishing gradients"]
+
+    style B fill:#10b981,color:#fff
+```
+
+## Output Units by Task
+
+| Task | Output Unit | Loss Function |
+|------|-------------|---------------|
+| Regression | Linear | MSE, MAE |
+| Binary Classification | Sigmoid | Binary Cross-Entropy |
+| Multi-class | Softmax | Cross-Entropy |
+| Multi-label | Sigmoid (per class) | Binary Cross-Entropy |
+
+## Universal Approximation
+
+```mermaid
+flowchart LR
+    A["Universal
+    Approximation
+    Theorem"] --> B["MLPs can approximate
+    any continuous function"]
+    B --> C["Given sufficient
+    hidden units"]
+    C --> D["On compact
+    domains"]
+
+    B --> E["Depth can be
+    more efficient"]
+    B --> F["But does not
+    guarantee learning"]
+
+    style A fill:#4f46e5,color:#fff
+```
+
+## Related Concepts
+
+- [Neural Networks](/concepts/neural-networks/) - Core concepts
+- [Backpropagation](/concepts/backpropagation/) - Learning algorithm
+- [Gradient Descent](/concepts/gradient-descent/) - Optimization
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 6 - Deep Feedforward Networks](/read/06-deep-feedforward) |
+| ↔️ Read Side-by-Side | [Chapter 6 - Side by Side](/side-by-side/06-deep-feedforward) |
+| ⬅️ Previous | [Chapter 5 - ML Basics](/chapters/05-ml-basics/overview/) |
+| ➡️ Next | [Chapter 7 - Regularization](/chapters/07-regularization/overview/) |

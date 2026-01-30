@@ -1,0 +1,121 @@
+---
+title: Generative Models
+description: Models that learn data distributions to generate new samples, including VAEs, GANs, flow-based models, and autoregressive models.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Generative Models
+
+## What Are Generative Models?
+
+Generative models learn the joint probability distribution p(x) of data, enabling them to generate new samples that resemble the training data. Unlike discriminative models that learn p(y|x), generative models capture the full data distribution.
+
+## Generative Model Landscape
+
+```mermaid
+flowchart TD
+    A["Generative Models"] --> B["Explicit Density"]
+    A --> C["Implicit Density"]
+
+    B --> D["Tractable"]
+    B --> E["Approximate"]
+
+    D --> F["Autoregressive"]
+    D --> G["Normalizing Flows"]
+    D --> H["VAEs"]
+
+    E --> I["Energy-Based"]
+    E --> J["Score-Based"]
+
+    C --> K["GANs"]
+
+    style A fill:#4f46e5,color:#fff
+    style K fill:#10b981,color:#fff
+```
+
+## Key Approaches
+
+<CardGrid>
+  <Card title="VAEs" icon="arrows-left-right">
+    Learn latent variable models through variational inference. Smooth latent spaces but may produce blurry samples.
+  </Card>
+  <Card title="GANs" icon="swords">
+    Adversarial training with generator and discriminator. Sharp samples but training can be unstable.
+  </Card>
+  <Card title="Flow Models" icon="arrow-right">
+    Invertible transformations with tractable likelihood. Exact density evaluation but architecture constraints.
+  </Card>
+  <Card title="Diffusion" icon="waterfall">
+    Reverse a gradual noising process. State-of-the-art quality but slow sampling.
+  </Card>
+</CardGrid>
+
+## Variational Autoencoder
+
+```mermaid
+flowchart TD
+    A["Latent z ~ p(z)"] --> B["Decoder
+    p(x|z)"]
+    B --> C["Generated x"]
+
+    D["Training"] --> E["Encoder
+    q(z|x)"]
+    E --> F["Approximate posterior"]
+
+    style B fill:#4f46e5,color:#fff
+    style C fill:#10b981,color:#fff
+```
+
+## Generative Adversarial Networks
+
+```mermaid
+flowchart TD
+    subgraph "Generator G"
+        A["Noise z"] --> B["Network"]
+        B --> C["Fake Sample"]
+    end
+
+    subgraph "Discriminator D"
+        C --> D["Classifier"]
+        E["Real Data"] --> D
+        D --> F["Real/Fake?"]
+    end
+
+    G["Minimax Game"] --> G1["G tries to fool D"]
+    G --> G2["D tries to detect fakes"]
+
+    style B fill:#4f46e5,color:#fff
+    style D fill:#ef4444,color:#fff
+```
+
+## Model Comparison
+
+| Model | Density | Training | Sampling | Quality | Diversity |
+|-------|---------|----------|----------|---------|-----------|
+| VAE | Approximate | Stable | Fast | Medium | High |
+| GAN | Implicit | Unstable | Fast | High | May collapse |
+| Flow | Exact | Stable | Fast | Medium | High |
+| Diffusion | Score-based | Stable | Slow | Very High | High |
+| AR | Exact | Stable | Slow | High | High |
+
+## Applications
+
+```mermaid
+flowchart TD
+    A["Generative Models"] --> B["Image Synthesis"]
+    A --> C["Data Augmentation"]
+    A --> D["Super-Resolution"]
+    A --> E["Inpainting"]
+    A --> F["Style Transfer"]
+    A --> G["Text-to-Image"]
+
+    style A fill:#4f46e5,color:#fff
+    style G fill:#10b981,color:#fff
+```
+
+## Related Chapters
+
+- [Chapter 20: Deep Generative Models](/chapters/20-deep-generative/overview/)
+- [Chapter 14: Autoencoders](/chapters/14-autoencoders/overview/)
+- [Chapter 19: Approximate Inference](/chapters/19-approximate-inference/overview/)

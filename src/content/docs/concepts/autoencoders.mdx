@@ -1,0 +1,124 @@
+---
+title: Autoencoders
+description: Neural networks trained to reconstruct their input through compressed representations, with variants for denoising, sparsity, and generation.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Autoencoders
+
+## What Are Autoencoders?
+
+Autoencoders are neural networks trained to copy their input to their output through a compressed intermediate representation (encoding). They learn efficient data encodings by forcing the network to capture the most important features.
+
+## Autoencoder Architecture
+
+```mermaid
+flowchart LR
+    A["Input x"] --> B["Encoder
+    f(x)"]
+    B --> C["Code h"]
+    C --> D["Decoder
+    g(h)"]
+    D --> E["Reconstruction x_hat"]
+
+    F["Bottleneck"] -.-> |"forces compression"| C
+
+    style B fill:#4f46e5,color:#fff
+    style C fill:#f59e0b,color:#000
+    style D fill:#4f46e5,color:#fff
+```
+
+## Learning Objective
+
+```mermaid
+flowchart TD
+    A["Input x"] --> B["Encode"]
+    B --> C["Code h"]
+    C --> D["Decode"]
+    D --> E["Reconstruct x_hat"]
+
+    F["Loss"] --> G["Reconstruction Error
+    L(x, x_hat)"]
+
+    H["Goal"] --> I["minimize ||x - g(f(x))||^2"]
+
+    style G fill:#4f46e5,color:#fff
+    style I fill:#10b981,color:#fff
+```
+
+## Autoencoder Variants
+
+<CardGrid>
+  <Card title="Undercomplete" icon="minimize">
+    Code dimension smaller than input. Forces compression and feature learning.
+  </Card>
+  <Card title="Denoising" icon="shield">
+    Reconstruct clean input from corrupted version. Learns robust features.
+  </Card>
+  <Card title="Sparse" icon="filter">
+    Add sparsity penalty on activations. Learns sparse, interpretable features.
+  </Card>
+  <Card title="Variational (VAE)" icon="sparkles">
+    Probabilistic latent space. Can generate new samples.
+  </Card>
+</CardGrid>
+
+## Denoising Autoencoder
+
+```mermaid
+flowchart LR
+    A["Clean x"] --> B["Corrupt
+    x_tilde ~ C(x)"]
+    B --> C["Encoder"]
+    C --> D["Code"]
+    D --> E["Decoder"]
+    E --> F["Reconstruct x"]
+
+    G["Learn"] --> H["Ignore noise
+    Capture signal"]
+
+    style B fill:#ef4444,color:#fff
+    style F fill:#10b981,color:#fff
+```
+
+## Variational Autoencoder (VAE)
+
+```mermaid
+flowchart TD
+    A["Input x"] --> B["Encoder Network"]
+    B --> C["mu(x)"]
+    B --> D["log sigma^2(x)"]
+
+    C --> E["Sample z ~ N(mu, sigma^2)"]
+    D --> E
+
+    E --> F["Decoder Network"]
+    F --> G["Reconstruct x"]
+
+    H["Loss"] --> I["Reconstruction
+    -log p(x|z)"]
+    H --> J["KL(q(z|x)||p(z))"]
+
+    K["Benefits"] --> K1["Smooth latent space"]
+    K --> K2["Generate samples"]
+
+    style E fill:#4f46e5,color:#fff
+    style H fill:#10b981,color:#fff
+```
+
+## Use Cases
+
+| Application | How | Benefit |
+|-------------|-----|---------|
+| Dimensionality Reduction | Use encoder output | Non-linear PCA |
+| Denoising | DAE trained on noisy data | Clean corrupted inputs |
+| Anomaly Detection | High reconstruction error | Identify outliers |
+| Feature Learning | Transfer encoder weights | Pretraining for classifiers |
+| Generation | Sample from VAE latent space | Create new data |
+
+## Related Chapters
+
+- [Chapter 14: Autoencoders](/chapters/14-autoencoders/overview/)
+- [Chapter 13: Linear Factor Models](/chapters/13-linear-factor-models/overview/)
+- [Chapter 20: Deep Generative Models](/chapters/20-deep-generative/overview/)

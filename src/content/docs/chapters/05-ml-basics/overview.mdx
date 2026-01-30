@@ -1,0 +1,109 @@
+---
+title: Chapter 5 - Machine Learning Basics
+description: Learning algorithms, capacity, overfitting, underfitting, hyperparameters, validation, and the bias-variance tradeoff in deep learning.
+---
+
+# Chapter 5: Machine Learning Basics
+
+## Overview
+
+This chapter bridges the gap between general machine learning principles and deep learning specifics. It covers the fundamental concepts that govern how learning algorithms generalize from training data to unseen examples.
+
+## The Learning Paradigm
+
+```mermaid
+flowchart TD
+    A["Training Data"] --> B["Learning Algorithm"]
+    C["Model Family"] --> B
+    D["Hyperparameters"] --> B
+
+    B --> E["Trained Model"]
+    E --> F["Make Predictions"]
+
+    G["New Input"] --> F
+    F --> H["Output Prediction"]
+
+    I["Performance on
+Training Data"] -.-> J["Generalization
+Gap"]
+    K["Performance on
+Test Data"] -.-> J
+
+    style B fill:#4f46e5,color:#fff
+    style J fill:#f59e0b,color:#000
+```
+
+## Key Themes
+
+- **Learning Algorithms**: How machines learn from data
+- **Capacity and Overfitting**: The tension between model complexity and generalization
+- **Bias-Variance Tradeoff**: Decomposing prediction error
+- **Regularization**: Techniques to improve generalization
+- **Validation Strategies**: Estimating generalization performance
+- **Maximum Likelihood Estimation**: The most common training objective
+- **Bayesian Methods**: Incorporating prior knowledge
+
+## The Overfitting Spectrum
+
+```mermaid
+flowchart LR
+    A["Underfitting
+High Bias"] --> B["Just Right
+Good Fit"]
+    B --> C["Overfitting
+High Variance"]
+
+    D["Too Simple
+Miss Patterns"] --> A
+    E["Balanced
+Capture Trends"] --> B
+    F["Too Complex
+Memorize Noise"] --> C
+
+    A -.-> |"Solution"| G["Increase Capacity"]
+    C -.-> |"Solution"| H["Regularization"]
+
+    style B fill:#10b981,color:#fff
+    style A fill:#ef4444,color:#fff
+    style C fill:#ef4444,color:#fff
+```
+
+## Generalization Concepts
+
+| Concept | Description | Solution When Poor |
+|---------|-------------|-------------------|
+| Underfitting | Model too simple for data | Increase model capacity |
+| Overfitting | Model memorizes noise | Regularization, more data |
+| High Bias | Systematic errors | More complex model |
+| High Variance | Sensitive to training data | Regularization, ensemble |
+
+## Hyperparameter Tuning
+
+```mermaid
+flowchart TD
+    A["Training Set"] --> B["Train with Hyperparameters"]
+    C["Validation Set"] --> D["Evaluate Performance"]
+    B --> D
+    D --> E{"Best?"}
+    E -->|"No"| F["Adjust Hyperparameters"]
+    F --> B
+    E -->|"Yes"| G["Final Evaluation"]
+    H["Test Set"] --> G
+
+    style G fill:#10b981,color:#fff
+```
+
+## Related Concepts
+
+- [Regularization](/concepts/regularization/) - Combat overfitting
+- [Neural Networks](/concepts/neural-networks/) - Flexible function approximators
+- [Gradient Descent](/concepts/gradient-descent/) - How we minimize loss
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 5 - ML Basics](/read/05-ml-basics) |
+| ↔️ Read Side-by-Side | [Chapter 5 - Side by Side](/side-by-side/05-ml-basics) |
+| ⬅️ Previous | [Chapter 4 - Numerical Computation](/chapters/04-numerical-computation/overview/) |
+| ➡️ Next | [Chapter 6 - Deep Feedforward Networks](/chapters/06-deep-feedforward/overview/) |

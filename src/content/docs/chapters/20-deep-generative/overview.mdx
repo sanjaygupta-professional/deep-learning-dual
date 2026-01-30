@@ -1,0 +1,170 @@
+---
+title: Chapter 20 - Deep Generative Models
+description: Boltzmann machines, deep belief networks, deep Boltzmann machines, variational autoencoders, GANs, and other generative approaches.
+---
+
+# Chapter 20: Deep Generative Models
+
+## Overview
+
+Deep generative models combine the representational power of deep learning with probabilistic modeling to create new data samples. This chapter surveys the landscape of generative models from Boltzmann machines to GANs and VAEs.
+
+## Generative Model Landscape
+
+```mermaid
+flowchart TD
+    A["Deep Generative
+Models"] --> B["Explicit Density
+p(x) tractable"]
+    A --> C["Explicit Density
+p(x) approx"]
+    A --> D["Implicit Density"]
+
+    B --> B1["Fully Visible
+Belief Nets"]
+    B --> B2["Flow Models"]
+
+    C --> C1["VAEs"]
+    C --> C2["Energy-Based"]
+
+    D --> D1["GANs"]
+
+    style A fill:#4f46e5,color:#fff
+    style C fill:#10b981,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **Boltzmann Machines**: Energy-based models with hidden units
+- **Restricted Boltzmann Machines**: Bipartite structure for efficient learning
+- **Deep Belief Networks**: Stack of RBMs for hierarchical features
+- **Deep Boltzmann Machines**: Undirected deep energy models
+- **Variational Autoencoders**: Learned latent variable models
+- **Generative Adversarial Networks**: Adversarial training for generation
+
+## Boltzmann Machine Family
+
+```mermaid
+flowchart LR
+    A["Boltzmann
+Machine"] --> B["Restricted
+RBM"]
+    B --> C["Deep Belief
+Network"]
+    A --> D["Deep Boltzmann
+Machine"]
+
+    A -.-> |"fully connected"| E["Hard to train"]
+    B -.-> |"bipartite"| F["CD learning"]
+    C -.-> |"stacked"| G["Greedy layerwise"]
+    D -.-> |"deep"| H["Mean field + MCMC"]
+
+    style B fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Generative Adversarial Networks
+
+```mermaid
+flowchart TD
+    A["Latent z"] --> B["Generator G"]
+    B --> C["Fake Sample
+G(z)"]
+
+    D["Real Data x"] --> E["Discriminator D"]
+    C --> E
+
+    E --> F["Real or Fake?"]
+
+    G["Training Game"] --> G1["G maximizes
+fool D"]
+    G --> G2["D minimizes
+classification error"]
+
+    H["Equilibrium"] --> I["G captures
+data distribution"]
+
+    style B fill:#4f46e5,color:#fff
+    style E fill:#ef4444,color:#fff
+    style I fill:#10b981,color:#fff
+```
+
+## Model Comparison
+
+| Model | Density | Training | Sampling | Challenges |
+|-------|---------|----------|----------|------------|
+| RBM | Explicit | CD / PCD | Gibbs | Partition function |
+| DBN | Explicit | Greedy | Ancestral | Approximate inference |
+| VAE | Approximate | ELBO | Fast | Blurry samples |
+| GAN | Implicit | Adversarial | Fast | Training stability |
+| Flow | Explicit | MLE | Fast | Architecture constraints |
+
+## VAE Architecture
+
+```mermaid
+flowchart TD
+    A["Input x"] --> B["Encoder q(z given x)"]
+    B --> C["mu(x)"]
+    B --> D["log sigma(x)"]
+
+    C --> E["Sample z"]
+    D --> E
+    E --> EE["Reparameterization"]
+
+    E --> G["Decoder p(x given z)"]
+    G --> H["Reconstruction"]
+
+    I["Loss"] --> J["Reconstruction
+-log p(x given z)"]
+    I --> K["KL(q(z given x) || p(z))"]
+
+    style B fill:#4f46e5,color:#fff
+    style G fill:#10b981,color:#fff
+```
+
+## Modern Developments
+
+```mermaid
+flowchart TD
+    A["Recent Progress"] --> B["Progressive GANs"]
+    A --> C["StyleGAN"]
+    A --> D["Diffusion Models"]
+    A --> E["Transformer-based"]
+
+    B --> B1["Grow generator
+progressively"]
+    C --> C2["Disentangled
+latent space"]
+    D --> D3["Reverse diffusion
+process"]
+    E --> E4["Autoregressive
+generation"]
+
+    style A fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Related Concepts
+
+- [Generative Models](/concepts/generative-models/) - Core concepts
+- [Autoencoders](/concepts/autoencoders/) - VAE foundations
+- [Approximate Inference](/chapters/19-approximate-inference/overview/) - Training VAEs
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 20 - Deep Generative Models](/read/20-deep-generative) |
+| ↔️ Read Side-by-Side | [Chapter 20 - Side by Side](/side-by-side/20-deep-generative) |
+| ⬅️ Previous | [Chapter 19 - Approximate Inference](/chapters/19-approximate-inference/overview/) |
+
+---
+
+**Congratulations!** You've reached the end of the Deep Learning book companion. You've covered:
+
+- **Part 1**: Mathematical foundations and ML basics
+- **Part 2**: Core deep learning architectures and practice
+- **Part 3**: Research frontiers and advanced topics
+
+Continue exploring the [concepts](/concepts/) and [learning paths](/paths/) for deeper understanding!

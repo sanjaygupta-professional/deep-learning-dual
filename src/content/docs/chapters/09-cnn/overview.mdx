@@ -1,0 +1,131 @@
+---
+title: Chapter 9 - Convolutional Networks
+description: CNN architecture, convolution operations, pooling, variants like dilated and separable convolutions, and applications in computer vision.
+---
+
+# Chapter 9: Convolutional Networks
+
+## Overview
+
+Convolutional Neural Networks (CNNs) are specialized neural networks for processing grid-like data such as images. By exploiting spatial locality and parameter sharing, CNNs achieve remarkable performance in computer vision while being computationally efficient.
+
+## CNN Architecture
+
+```mermaid
+flowchart LR
+    A["Input Image"] --> B["Conv Layer
+    Feature Maps"]
+    B --> C["Activation
+    ReLU"]
+    C --> D["Pooling
+    Subsampling"]
+    D --> E["Conv Layer
+    Higher Features"]
+    E --> F["..."]
+    F --> G["Fully Connected"]
+    G --> H["Output"]
+
+    subgraph "Convolution"
+        I["Filter Kernel"] --> J["Slide and Dot Product"]
+        J --> K["Feature Map"]
+    end
+
+    style B fill:#4f46e5,color:#fff
+    style D fill:#4f46e5,color:#fff
+    style H fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **Convolution Operation**: Sparse interactions, parameter sharing, equivariant representations
+- **Pooling**: Downsampling for translation invariance and computational efficiency
+- **Modern Variants**: Dilated convolutions, separable convolutions, group convolutions
+- **Architectural Evolution**: From LeNet to ResNet and beyond
+- **Applications**: Image classification, object detection, segmentation, style transfer
+
+## The Convolution Mechanism
+
+```mermaid
+flowchart TD
+    A["Input Feature Map"] --> B["Filter Kernel
+    k x k x c_in"]
+    B --> C["Slide across spatial dims"]
+    C --> D["Compute dot product"]
+    D --> E["Output Feature Map
+    c_out channels"]
+
+    F["Key Properties"] --> G["Sparse interactions"]
+    F --> H["Parameter sharing"]
+    F --> I["Equivariance"]
+
+    style B fill:#4f46e5,color:#fff
+    style E fill:#10b981,color:#fff
+```
+
+## Pooling Types
+
+| Pooling | Operation | Purpose |
+|---------|-----------|---------|
+| Max Pooling | Take maximum | Translation invariance |
+| Average Pooling | Take average | Smooth features |
+| Global Pooling | Pool entire map | Final representation |
+| Adaptive Pooling | Variable output size | Flexible architectures |
+
+## Modern CNN Components
+
+```mermaid
+flowchart TD
+    A["Modern CNNs"] --> B["Residual Connections"]
+    A --> C["Batch Normalization"]
+    A --> D["Dilated Convolutions"]
+    A --> E["Separable Convolutions"]
+    A --> F["Attention Mechanisms"]
+
+    B --> B1["Skip connections
+    solve vanishing grad"]
+    C --> C1["Stabilize training"]
+    D --> D1["Increase receptive field"]
+    E --> E1["Depthwise + Pointwise"]
+    F --> F1["Focus on relevant regions"]
+
+    style B fill:#10b981,color:#fff
+    style F fill:#4f46e5,color:#fff
+```
+
+## CNN Evolution
+
+```mermaid
+flowchart LR
+    A["LeNet
+    1998"] --> B["AlexNet
+    2012"]
+    B --> C["VGG
+    2014"]
+    C --> D["ResNet
+    2015"]
+    D --> E["EfficientNet
+    2019"]
+
+    B -.-> |"8 layers"| C
+    C -.-> |"19 layers"| D
+    D -.-> |"152+ layers"| E
+    D -.-> |"skip connections"| F["Enables depth"]
+
+    style D fill:#4f46e5,color:#fff
+    style E fill:#10b981,color:#fff
+```
+
+## Related Concepts
+
+- [Neural Networks](/concepts/neural-networks/) - CNNs are a type
+- [Regularization](/concepts/regularization/) - Parameter sharing is regularization
+- [RNN](/concepts/rnn/) - Sequential counterpart
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| Read Original | [Chapter 9 - Convolutional Networks](/read/09-cnn) |
+| Read Side-by-Side | [Chapter 9 - Side by Side](/side-by-side/09-cnn) |
+| Previous | [Chapter 8 - Optimization](/chapters/08-optimization/overview/) |
+| Next | [Chapter 10 - Sequence Modeling](/chapters/10-rnn/overview/) |

@@ -1,0 +1,140 @@
+---
+title: Chapter 15 - Representation Learning
+description: Greedy layer-wise pretraining, transfer learning, domain adaptation, and semi-supervised learning through learned representations.
+---
+
+# Chapter 15: Representation Learning
+
+## Overview
+
+Representation learning is the central theme of deep learning—automatically discovering the representations needed for tasks from raw data. This chapter examines strategies for learning, transferring, and adapting representations.
+
+## Representation Learning Landscape
+
+```mermaid
+flowchart TD
+    A["Representation
+Learning"] --> B["Greedy Pretraining"]
+    A --> C["Transfer Learning"]
+    A --> D["Domain Adaptation"]
+    A --> E["Semi-Supervised"]
+    A --> F["Self-Supervised"]
+
+    B --> B1["Layer-wise
+pretraining"]
+    C --> C1["Reuse learned
+features"]
+    D --> D1["Adapt to new
+domain"]
+    E --> E1["Leverage unlabeled
+data"]
+    F --> F1["Pretext tasks
+for learning"]
+
+    style A fill:#4f46e5,color:#fff
+    style C fill:#10b981,color:#fff
+    style F fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **Greedy Layer-Wise Pretraining**: Training deep networks one layer at a time
+- **Transfer Learning**: Leveraging representations from one task for another
+- **Domain Adaptation**: Adapting to distribution shifts
+- **Semi-Supervised Learning**: Using unlabeled data to improve representations
+- **Disentangled Representations**: Separating underlying factors of variation
+- **Distributed Representations**: Exponential advantage from compositionality
+
+## Transfer Learning Workflow
+
+```mermaid
+flowchart LR
+    A["Source Task
+Lots of Data"] --> B["Pretrain Model"]
+    B --> C["Learned
+Features"]
+
+    D["Target Task
+Limited Data"] --> E["Initialize with
+Pretrained"]
+    C --> E
+
+    E --> F["Fine-tune
+on Target"]
+    F --> G["Final Model"]
+
+    H["Strategies"] --> H1["Feature extraction"]
+    H --> H2["Fine-tuning"]
+    H --> H3["Partial freezing"]
+
+    style B fill:#4f46e5,color:#fff
+    style F fill:#10b981,color:#fff
+```
+
+## Causal Factors of Variation
+
+```mermaid
+flowchart TD
+    A["Raw Data"] --> B["Disentangled
+Representation"]
+
+    B --> C["Pose"]
+    B --> D["Lighting"]
+    B --> E["Expression"]
+    B --> F["Identity"]
+
+    G["Benefits"] --> G1["Interpretable"]
+    G --> G2["Modular"]
+    G --> G3["Composable"]
+    G --> G4["Robust"]
+
+    style B fill:#4f46e5,color:#fff
+    style F fill:#10b981,color:#fff
+```
+
+## Learning Paradigms
+
+| Paradigm | Data Used | Goal |
+|----------|-----------|------|
+| Supervised | Labeled only | Task-specific features |
+| Unsupervised | Unlabeled only | Structure discovery |
+| Semi-supervised | Both | Better generalization |
+| Self-supervised | Unlabeled + pretext | Pretext-defined features |
+| Transfer | Source + target | Cross-task reuse |
+
+## Exponential Advantage
+
+```mermaid
+flowchart LR
+    A["Symbolic"] --> B["1 feature per
+concept"]
+    C["Distributed"] --> D["Shared features
+across concepts"]
+
+    E["Example"] --> F["Blue Car"]
+    F --> G["Symbolic - 1 feature"]
+    F --> H["Distributed - blue AND car"]
+    H --> H1["2 features gives
+4 concepts"]
+
+    I["n features"] --> J["Symbolic - n concepts"]
+    I --> K["Distributed - 2^n concepts!"]
+
+    style D fill:#4f46e5,color:#fff
+    style K fill:#10b981,color:#fff
+```
+
+## Related Concepts
+
+- [Representation Learning](/concepts/representation-learning/) - Core concept
+- [Autoencoders](/concepts/autoencoders/) - Unsupervised learning
+- [Deep Generative Models](/concepts/generative-models/) - Learn distributions
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 15 - Representation Learning](/read/15-representation-learning) |
+| ↔️ Read Side-by-Side | [Chapter 15 - Side by Side](/side-by-side/15-representation-learning) |
+| ⬅️ Previous | [Chapter 14 - Autoencoders](/chapters/14-autoencoders/overview/) |
+| ➡️ Next | [Chapter 16 - Structured Probabilistic Models](/chapters/16-structured-models/overview/) |

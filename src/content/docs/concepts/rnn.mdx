@@ -1,0 +1,115 @@
+---
+title: Recurrent Neural Networks
+description: RNNs process sequential data by maintaining hidden state across time steps, with variants like LSTM and GRU solving long-term dependency challenges.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Recurrent Neural Networks (RNNs)
+
+## What Are RNNs?
+
+Recurrent Neural Networks process sequential data by maintaining internal state (memory) that captures information about previous inputs. Unlike feedforward networks, RNNs share parameters across time steps.
+
+## RNN Architecture
+
+```mermaid
+flowchart TD
+    A["Input x_t"] --> B["RNN Cell"]
+    C["Hidden h_t-1"] --> B
+    B --> D["Hidden h_t"]
+    B --> E["Output y_t"]
+    D --> F["Next Time Step"]
+
+    G["Recurrent Connection"] -.-> |"same weights
+    every step"| B
+
+    style B fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## The Recurrent Computation
+
+```mermaid
+flowchart LR
+    A["h_t-1"] --> C["Combine"]
+    B["x_t"] --> C
+    C --> D["tanh"]
+    D --> E["h_t"]
+
+    F["Same W used
+    at every step"] -.-> C
+
+    style C fill:#4f46e5,color:#fff
+    style E fill:#10b981,color:#fff
+```
+
+## Key Challenges
+
+<CardGrid>
+  <Card title="Vanishing Gradients" icon="trending-down">
+    Gradients become exponentially small in long sequences, preventing learning of long-term dependencies.
+  </Card>
+  <Card title="Exploding Gradients" icon="trending-up">
+    Gradients grow exponentially large, causing unstable training. Solved with gradient clipping.
+  </Card>
+</CardGrid>
+
+## LSTM: Long Short-Term Memory
+
+```mermaid
+flowchart TD
+    A["Input x_t"] --> B["LSTM Cell"]
+    C["Previous Cell C_t-1"] --> B
+    D["Previous Hidden h_t-1"] --> B
+
+    B --> E["Forget Gate"]
+    B --> F["Input Gate"]
+    B --> G["Output Gate"]
+
+    E --> H["Cell State Update"]
+    F --> H
+    H --> I["New Cell C_t"]
+    G --> J["New Hidden h_t"]
+    I --> J
+
+    K["Cell State Highway"] -.-> |"preserves gradient
+    flow"| H
+
+    style B fill:#4f46e5,color:#fff
+    style H fill:#10b981,color:#fff
+```
+
+## LSTM Gates
+
+| Gate | Function | Equation |
+|------|----------|----------|
+| Forget | What to discard from cell state | f_t = sigmoid(Wf * [h_t-1, x_t]) |
+| Input | What to store in cell state | i_t = sigmoid(Wi * [h_t-1, x_t]) |
+| Output | What to output | o_t = sigmoid(Wo * [h_t-1, x_t]) |
+
+## RNN Variants
+
+```mermaid
+flowchart LR
+    A["RNN Types"] --> B["Vanilla RNN"]
+    A --> C["LSTM"]
+    A --> D["GRU"]
+    A --> E["Bidirectional"]
+
+    B --> B1["Simple, fast
+    vanishing grad"]
+    C --> C2["Complex, slow
+    best for long seq"]
+    D --> D3["Simpler than LSTM
+    competitive"]
+    E --> E4["Uses future context
+    when available"]
+
+    style C fill:#10b981,color:#fff
+```
+
+## Related Chapters
+
+- [Chapter 10: Sequence Modeling](/chapters/10-rnn/overview/)
+- [Chapter 12: Applications](/chapters/12-applications/overview/)

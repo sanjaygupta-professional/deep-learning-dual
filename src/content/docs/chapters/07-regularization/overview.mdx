@@ -1,0 +1,120 @@
+---
+title: Chapter 7 - Regularization for Deep Learning
+description: Techniques to prevent overfitting including L2, L1, dropout, data augmentation, early stopping, and ensemble methods.
+---
+
+# Chapter 7: Regularization for Deep Learning
+
+## Overview
+
+Regularization encompasses all strategies that reduce test error, possibly at the expense of increased training error. This chapter provides a comprehensive toolkit for improving model generalization in deep learning.
+
+## Regularization Taxonomy
+
+```mermaid
+flowchart TD
+    A["Regularization"] --> B["Parameter Norm Penalties"]
+    A --> C["Dataset Augmentation"]
+    A --> D["Early Stopping"]
+    A --> E["Parameter Sharing"]
+    A --> F["Ensemble Methods"]
+    A --> G["Dropout"]
+
+    B --> B1["L2 - Weight Decay"]
+    B --> B2["L1 - Sparsity"]
+
+    C --> C1["Data Augmentation"]
+    C --> C2["Noise Injection"]
+
+    E --> E1["CNNs - Translation invariance"]
+    E --> E2["RNNs - Temporal sharing"]
+
+    G --> G1["Standard Dropout"]
+    G --> G2["DropConnect"]
+
+    style A fill:#4f46e5,color:#fff
+    style G fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **L2 Regularization (Weight Decay)**: Penalizing large weights for smoother functions
+- **L1 Regularization**: Encouraging sparsity in parameters
+- **Dataset Augmentation**: Creating more training data through transformations
+- **Noise Robustness**: Training with input/output noise for better generalization
+- **Early Stopping**: Halting training when validation performance peaks
+- **Dropout**: Randomly dropping units during training for ensemble effect
+- **Adversarial Training**: Robustness against worst-case perturbations
+
+## Dropout: The Key Mechanism
+
+```mermaid
+flowchart TD
+    subgraph "Training Time"
+        A["Input"] --> B["Random Mask
+mu from Bernoulli(p)"]
+        B --> C["Apply Mask
+h = h * mu"]
+        C --> D["Forward Pass"]
+        D --> E["Update Weights"]
+    end
+
+    subgraph "Test Time"
+        F["Input"] --> G["Use All Units
+h = p * h"]
+        G --> H["Forward Pass"]
+    end
+
+    B -.-> |"approximates"| I["Model Averaging"]
+    I -.-> |"ensemble of"| J["2^N subnetworks"]
+
+    style B fill:#4f46e5,color:#fff
+    style G fill:#10b981,color:#fff
+```
+
+## Regularization Comparison
+
+| Method | When to Use | Trade-off |
+|--------|-------------|-----------|
+| L2 | General overfitting | Smaller weights |
+| L1 | Need sparse features | Feature selection |
+| Dropout | Deep networks | 2x training time |
+| Early stopping | Limited compute | May underfit |
+| Data augmentation | Image/speech tasks | Domain knowledge |
+| Batch norm | Deep networks | Implicit regularization |
+
+## Multi-Task Learning
+
+```mermaid
+flowchart TD
+    A["Input"] --> B["Shared Layers"]
+    B --> C["Task 1 Head"]
+    B --> D["Task 2 Head"]
+    B --> E["Task N Head"]
+
+    C --> C1["Output 1"]
+    D --> D1["Output 2"]
+    E --> E1["Output N"]
+
+    B -.-> |"shared
+representation"| F["Regularization
+through sharing"]
+
+    style B fill:#4f46e5,color:#fff
+    style F fill:#10b981,color:#fff
+```
+
+## Related Concepts
+
+- [Machine Learning Basics](/chapters/05-ml-basics/overview/) - Overfitting fundamentals
+- [Optimization](/concepts/optimization/) - Where regularization is applied
+- [CNN](/concepts/cnn/) - Parameter sharing in practice
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 7 - Regularization](/read/07-regularization) |
+| ↔️ Read Side-by-Side | [Chapter 7 - Side by Side](/side-by-side/07-regularization) |
+| ⬅️ Previous | [Chapter 6 - Deep Feedforward Networks](/chapters/06-deep-feedforward/overview/) |
+| ➡️ Next | [Chapter 8 - Optimization](/chapters/08-optimization/overview/) |

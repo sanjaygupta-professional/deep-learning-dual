@@ -1,0 +1,133 @@
+---
+title: Chapter 16 - Structured Probabilistic Models
+description: Graphical models, deep learning with structured dependencies, and factor graphs for representing complex probability distributions.
+---
+
+# Chapter 16: Structured Probabilistic Models
+
+## Overview
+
+Structured probabilistic models use graphs to represent probability distributions, capturing complex dependencies between variables. This chapter connects deep learning with graphical models, showing how structure can improve efficiency and interpretability.
+
+## Graphical Model Types
+
+```mermaid
+flowchart TD
+    A["Graphical Models"] --> B["Directed
+Bayesian Networks"]
+    A --> C["Undirected
+Markov Random Fields"]
+    A --> D["Factor Graphs"]
+
+    B --> B1["Explicit causality"]
+    B --> B2["Easy sampling"]
+
+    C --> C1["Soft constraints"]
+    C --> C2["Symmetric relations"]
+
+    D --> D1["Unified view"]
+    D --> D2["Inference algorithms"]
+
+    style A fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **Directed Models**: Bayesian networks and causal structure
+- **Undirected Models**: Markov random fields for soft constraints
+- **Energy-Based Models**: Defining distributions through energy functions
+- **Factor Graphs**: Unified representation for inference
+- **Deep Learning Connection**: Neural networks as factors
+- **Structure Learning**: Discovering dependency structure from data
+
+## Bayesian Network Example
+
+```mermaid
+flowchart TD
+    A["Cloudy"] --> B["Sprinkler"]
+    A --> C["Rain"]
+    B --> D["Wet Grass"]
+    C --> D
+
+    E["Factorization"] --> F["P(C,S,R,W) =
+P(C)P(S|C)P(R|C)P(W|S,R)"]
+
+    G["Benefits"] --> G1["Explicit dependencies"]
+    G --> G2["Efficient computation"]
+    G --> G3["Causal interpretation"]
+
+    style A fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Energy-Based Models
+
+```mermaid
+flowchart LR
+    A["Configuration x"] --> B["Energy Function E(x)"]
+    B --> C["Probability
+p(x) proportional to exp(-E(x))"]
+
+    D["Learning"] --> E["Lower energy on
+training data"]
+    D --> F["Raise energy on
+other configurations"]
+
+    G["Examples"] --> G1["Boltzmann Machine"]
+    G --> G2["RBM"]
+    G --> G3["Hopfield Network"]
+
+    style B fill:#4f46e5,color:#fff
+    style C fill:#10b981,color:#fff
+```
+
+## Graphical Models vs Deep Learning
+
+| Aspect | Graphical Models | Deep Learning |
+|--------|------------------|---------------|
+| Structure | Explicit, designed | Implicit, learned |
+| Inference | Analytical methods | Gradient-based |
+| Interpretability | High | Lower |
+| Flexibility | Lower | Higher |
+| Best for | Known structure | Pattern recognition |
+
+## Combining Both
+
+```mermaid
+flowchart TD
+    A["Structured DL"] --> B["Neural Network
+as Factors"]
+    A --> C["Deep Belief
+Networks"]
+    A --> D["Neural Markov
+Random Fields"]
+
+    B --> B1["Rich conditional
+distributions"]
+    C --> C2["Stack of RBMs"]
+    D --> D3["Neural energy
+functions"]
+
+    E["Benefits"] --> E1["Structured
+priors"]
+    E --> E2["Deep feature
+learning"]
+
+    style A fill:#4f46e5,color:#fff
+```
+
+## Related Concepts
+
+- [Monte Carlo Methods](/chapters/17-monte-carlo/overview/) - Inference in graphical models
+- [Deep Generative Models](/concepts/generative-models/) - Structured generation
+- [Approximate Inference](/chapters/19-approximate-inference/overview/) - Computing marginals
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 16 - Structured Models](/read/16-structured-models) |
+| ↔️ Read Side-by-Side | [Chapter 16 - Side by Side](/side-by-side/16-structured-models) |
+| ⬅️ Previous | [Chapter 15 - Representation Learning](/chapters/15-representation-learning/overview/) |
+| ➡️ Next | [Chapter 17 - Monte Carlo Methods](/chapters/17-monte-carlo/overview/) |

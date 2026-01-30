@@ -1,0 +1,143 @@
+---
+title: Chapter 13 - Linear Factor Models
+description: Probabilistic PCA, factor analysis, independent component analysis, and the probabilistic foundations of representation learning.
+---
+
+# Chapter 13: Linear Factor Models
+
+## Overview
+
+Linear factor models are the foundation of unsupervised learning and representation learning. This chapter explores probabilistic approaches to discovering latent structure in data, including PCA, factor analysis, and ICA.
+
+## Linear Factor Model Framework
+
+```mermaid
+flowchart TD
+    A["Latent Variables h"] --> B["Linear Mapping W"]
+    C["Noise eps"] --> D["Observed Data x"]
+    B --> D
+
+    D --> E["x = Wh + b + eps"]
+
+    subgraph "Model Variants"
+        F["PCA
+Gaussian h, eps"]
+        G["Factor Analysis
+Gaussian h, diag eps"]
+        H["ICA
+Non-Gaussian h"]
+    end
+
+    E -.-> |"special cases"| F
+    E -.-> G
+    E -.-> H
+
+    style E fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **Probabilistic PCA**: PCA as maximum likelihood estimation
+- **Factor Analysis**: Modeling correlations with latent variables
+- **Independent Component Analysis**: Finding statistically independent sources
+- **Slow Feature Analysis**: Learning from temporal structure
+- **Sparse Coding**: Overcomplete representations with sparsity
+- **Manifold Interpretation**: Data lies on low-dimensional manifold
+
+## PCA and Its Extensions
+
+```mermaid
+flowchart LR
+    A["PCA"] --> B["Classical PCA
+Orthogonal directions"]
+    A --> C["Probabilistic PCA
+Latent variable model"]
+    A --> D["Kernel PCA
+Non-linear extension"]
+
+    B --> E["Closed-form
+SVD solution"]
+    C --> F["EM algorithm
+scalable"]
+    D --> G["Feature space
+kernel trick"]
+
+    H["Relationship"] --> I["Reconstruction
+error minimization"]
+    H --> J["Variance
+maximization"]
+
+    style A fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Latent Variable Models
+
+| Model | Prior p(h) | Noise p(x\|h) | Key Property |
+|-------|------------|---------------|--------------|
+| PCA | Isotropic Gaussian | Gaussian | Orthogonal components |
+| Factor Analysis | Gaussian | Diagonal Gaussian | Scale-invariant |
+| ICA | Non-Gaussian | Deterministic | Independent sources |
+| Sparse Coding | Sparse prior | Gaussian | Overcomplete bases |
+
+## From Linear to Deep
+
+```mermaid
+flowchart TD
+    A["Linear Factor Models"] --> B["Shallow
+Single layer"]
+    B --> C["Deep Factor Models"]
+    C --> D["Deep Autoencoders"]
+    C --> E["VAEs"]
+    C --> F["GANs"]
+
+    G["Limitations"] --> G1["Linear only"]
+    G --> G2["Fixed depth"]
+
+    H["Deep Benefits"] --> H1["Non-linear
+mappings"]
+    H --> H2["Hierarchical
+features"]
+
+    style A fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+    style E fill:#10b981,color:#fff
+```
+
+## Sparse Coding
+
+```mermaid
+flowchart LR
+    A["Input x"] --> B["Learn Dictionary D"]
+    B --> C["Infer Sparse Code h"]
+    C --> D["Reconstruct
+x_hat = Dh"]
+
+    E["Objective"] --> F["min ||x - Dh||^2 + lambda*||h||_1"]
+
+    G["Properties"] --> G1["Overcomplete
+basis"]
+    G --> G2["Local receptive
+fields"]
+    G --> G3["Similar to V1
+cortex"]
+
+    style C fill:#4f46e5,color:#fff
+    style F fill:#10b981,color:#fff
+```
+
+## Related Concepts
+
+- [Autoencoders](/concepts/autoencoders/) - Non-linear extension
+- [Representation Learning](/concepts/representation-learning/) - Core paradigm
+- [Generative Models](/concepts/generative-models/) - Probabilistic approach
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 13 - Linear Factor Models](/read/13-linear-factor-models) |
+| ↔️ Read Side-by-Side | [Chapter 13 - Side by Side](/side-by-side/13-linear-factor-models) |
+| ⬅️ Previous | [Chapter 12 - Applications](/chapters/12-applications/overview/) |
+| ➡️ Next | [Chapter 14 - Autoencoders](/chapters/14-autoencoders/overview/) |

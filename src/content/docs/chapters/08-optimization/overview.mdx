@@ -1,0 +1,136 @@
+---
+title: Chapter 8 - Optimization for Training Deep Models
+description: Advanced optimization techniques including SGD variants, momentum, adaptive learning rates, batch normalization, and optimization challenges.
+---
+
+# Chapter 8: Optimization for Training Deep Models
+
+## Overview
+
+Training deep neural networks requires solving high-dimensional, non-convex optimization problems. This chapter covers the algorithms and techniques that make training deep models feasible and efficient.
+
+## Optimization Landscape
+
+```mermaid
+flowchart TD
+    A["Optimization Challenges"] --> B["Ill-Conditioning"]
+    A --> C["Local Minima"]
+    A --> D["Saddle Points"]
+    A --> E["Cliffs/Exploding Grad"]
+    A --> F["Long-Term Dependencies"]
+
+    B --> B1["Curvature varies
+    wildly"]
+    C --> C2["Many equivalent
+    minima"]
+    D --> D3["Plateaus slow
+    progress"]
+    E --> E4["Gradient clipping
+    needed"]
+    F --> F5["Vanishing gradients
+    in RNNs"]
+
+    style A fill:#4f46e5,color:#fff
+    style D fill:#f59e0b,color:#000
+```
+
+## Key Themes
+
+- **Stochastic Gradient Descent (SGD)**: The workhorse of deep learning
+- **Momentum**: Accelerating convergence in relevant directions
+- **Adaptive Learning Rates**: Per-parameter learning with AdaGrad, RMSProp, Adam
+- **Batch Normalization**: Normalizing layer inputs for stable training
+- **Second-Order Methods**: Using curvature information (L-BFGS)
+- **Optimization Strategies**: Learning rate schedules, batch size tuning
+
+## Optimizer Evolution
+
+```mermaid
+flowchart LR
+    A["SGD"] --> B["Momentum"]
+    B --> C["Nesterov"]
+    A --> D["AdaGrad"]
+    D --> E["RMSProp"]
+    E --> F["Adam"]
+    B --> F
+    F --> G["AdamW"]
+
+    A -.-> |"adaptive"| D
+    D -.-> |"fixes decay"| E
+    E -.-> |"+ momentum"| F
+
+    style F fill:#10b981,color:#fff
+    style G fill:#4f46e5,color:#fff
+```
+
+## Momentum Mechanics
+
+```mermaid
+flowchart TD
+    A["Initialize v=0"] --> B["Compute Gradient g"]
+    B --> C["Update Velocity
+    v = rho*v - eps*g"]
+    C --> D["Update Parameters
+    theta = theta + v"]
+    D --> E{"Converged?"}
+    E -->|"No"| B
+    E -->|"Yes"| F["Done"]
+
+    subgraph "Effect"
+        G["Accumulates velocity
+        in consistent directions"]
+        H["Damps oscillations
+        in opposing directions"]
+    end
+
+    style C fill:#4f46e5,color:#fff
+```
+
+## Optimization Algorithm Comparison
+
+| Algorithm | Memory | Best For | Key Feature |
+|-----------|--------|----------|-------------|
+| SGD | O(1) | Large batch, convex | Simple, reliable |
+| Momentum | O(1) | General deep learning | Accelerates convergence |
+| AdaGrad | O(d) | Sparse gradients | Per-parameter adaptive |
+| RMSProp | O(d) | Non-stationary | Fixes AdaGrad decay |
+| Adam | O(2d) | Default choice | Momentum + adaptive |
+| AdamW | O(2d) | Regularized training | Decoupled weight decay |
+
+## Batch Normalization
+
+```mermaid
+flowchart TD
+    A["Input to Layer"] --> B["Normalize
+    xhat = (x-mu)/sigma"]
+    B --> C["Scale and Shift
+    y = gamma*xhat + beta"]
+    C --> D["Activation"]
+
+    E["Learnable
+    Parameters"] --> C
+    F["Running Stats
+    for inference"] --> B
+
+    G["Benefits"] --> G1["Reduces ICS"]
+    G --> G2["Higher LR possible"]
+    G --> G3["Regularization effect"]
+
+    style B fill:#4f46e5,color:#fff
+    style C fill:#4f46e5,color:#fff
+```
+
+## Related Concepts
+
+- [Gradient Descent](/concepts/gradient-descent/) - Foundation
+- [Regularization](/concepts/regularization/) - Works with optimization
+- [RNN](/concepts/rnn/) - Optimization challenges in sequences
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 8 - Optimization](/read/08-optimization) |
+| ↔️ Read Side-by-Side | [Chapter 8 - Side by Side](/side-by-side/08-optimization) |
+| ⬅️ Previous | [Chapter 7 - Regularization](/chapters/07-regularization/overview/) |
+| ➡️ Next | [Chapter 9 - Convolutional Networks](/chapters/09-cnn/overview/) |

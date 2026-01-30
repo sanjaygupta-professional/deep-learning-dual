@@ -1,0 +1,188 @@
+---
+title: Deep Learning - Book Overview
+description: Comprehensive overview of the Deep Learning book by Goodfellow, Bengio, and Courville - the definitive guide to representation learning through layered transformations.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Deep Learning: The Definitive Guide
+
+## Central Thesis
+
+Deep learning is **representation learning through layered transformations**. Instead of manually engineering features, deep learning models learn hierarchical representations directly from raw data:
+
+- **Low-level layers**: Detect edges, colors, textures
+- **Mid-level layers**: Combine features into shapes, patterns  
+- **High-level layers**: Form semantic concepts, objects, abstractions
+
+Each layer transforms its input representation into a slightly more abstract one, enabling the model to learn complex functions through simple, composable transformations.
+
+---
+
+## Book Structure Mindmap
+
+```mermaid
+mindmap
+  root((Deep Learning))
+    Part 1
+      Applied Math
+        Linear Algebra
+        Probability
+        Numerical Computation
+      ML Fundamentals
+        Learning Theory
+        Generalization
+    Part 2
+      Deep Networks
+        Feedforward Networks
+        Regularization
+        Optimization
+      Specialized Architectures
+        Convolutional Networks
+        Recurrent Networks
+    Part 3
+      Research Frontiers
+        Linear Factor Models
+        Autoencoders
+        Representation Learning
+        Probabilistic Models
+        Monte Carlo Methods
+        Generative Models
+```
+
+---
+
+## The Three Parts
+
+<CardGrid stagger>
+  <Card title="Part 1: Applied Math & ML Basics" icon="seti:math">
+    **Chapters 1-5**
+    
+    Mathematical foundations: linear algebra, probability, numerical computation. Machine learning basics including learning theory, capacity, overfitting, and generalization.
+    
+    [Explore Part 1 →](/chapters/01-introduction/overview/)
+  </Card>
+  
+  <Card title="Part 2: Deep Networks Practice" icon="seti:python">
+    **Chapters 6-12**
+    
+    Core deep learning: feedforward networks, regularization, optimization. Specialized architectures including CNNs and RNNs, plus practical methodology and applications.
+    
+    [Explore Part 2 →](/chapters/06-deep-feedforward/overview/)
+  </Card>
+  
+  <Card title="Part 3: Deep Learning Research" icon="seti:search">
+    **Chapters 13-20**
+    
+    Advanced topics: representation learning, structured probabilistic models, Monte Carlo methods, approximate inference, and deep generative models.
+    
+    [Explore Part 3 →](/chapters/13-linear-factor-models/overview/)
+  </Card>
+</CardGrid>
+
+---
+
+## Core Concepts
+
+<CardGrid>
+  <Card title="Neural Networks" icon="cpu">
+    Universal function approximators composed of interconnected neurons with learnable parameters.
+    
+    [Learn more →](/concepts/neural-networks/)
+  </Card>
+  
+  <Card title="Backpropagation" icon="arrow-left-right">
+    Efficient algorithm for computing gradients through the chain rule, enabling training of deep networks.
+    
+    [Learn more →](/concepts/backpropagation/)
+  </Card>
+  
+  <Card title="Gradient Descent" icon="trending-down">
+    Optimization algorithm that iteratively adjusts parameters to minimize loss functions.
+    
+    [Learn more →](/concepts/gradient-descent/)
+  </Card>
+  
+  <Card title="CNNs" icon="layers">
+    Convolutional Neural Networks leverage spatial structure with shared weights for vision tasks.
+    
+    [Learn more →](/concepts/cnn/)
+  </Card>
+  
+  <Card title="RNNs" icon="arrow-repeat">
+    Recurrent Neural Networks process sequences by maintaining internal state across time steps.
+    
+    [Learn more →](/concepts/rnn/)
+  </Card>
+  
+  <Card title="Regularization" icon="shield-check">
+    Techniques to prevent overfitting: dropout, weight decay, early stopping, data augmentation.
+    
+    [Learn more →](/concepts/regularization/)
+  </Card>
+  
+  <Card title="Autoencoders" icon="arrow-up-down">
+    Networks that learn compressed representations by encoding inputs and decoding reconstructions.
+    
+    [Learn more →](/concepts/autoencoders/)
+  </Card>
+  
+  <Card title="Generative Models" icon="sparkles">
+    Models that learn data distributions to generate new samples: GANs, VAEs, flow-based models.
+    
+    [Learn more →](/concepts/generative-models/)
+  </Card>
+</CardGrid>
+
+---
+
+## Learning Paths
+
+Choose a guided path based on your experience level:
+
+<CardGrid>
+  <Card title="🌱 Beginner Path" icon="open-book">
+    Start with fundamentals and build up gradually. Perfect for those new to deep learning.
+    
+    [Start Learning →](/paths/beginner/)
+  </Card>
+  
+  <Card title="⚡ Intermediate Path" icon="zap">
+    Focus on practical deep learning with hands-on implementations and applications.
+    
+    [Start Learning →](/paths/intermediate/)
+  </Card>
+  
+  <Card title="🔬 Advanced Path" icon="microscope">
+    Dive deep into research topics, theoretical foundations, and cutting-edge methods.
+    
+    [Start Learning →](/paths/advanced/)
+  </Card>
+</CardGrid>
+
+---
+
+## How to Use This Companion
+
+This dual companion provides:
+
+1. **Visual Understanding**: Mermaid diagrams illustrate concepts, architectures, and relationships
+2. **Conceptual Clarity**: Key themes extracted and explained in accessible language
+3. **Side-by-Side Reading**: Navigate between original text and visual companion seamlessly
+4. **Guided Paths**: Structured learning journeys tailored to your level
+5. **Quick Reference**: Core concept pages for rapid lookup
+
+> **Tip**: Use the "Read Side-by-Side" feature to see the original book text alongside visual explanations for the best learning experience.
+
+---
+
+## Authors' Vision
+
+Goodfellow, Bengio, and Courville wrote this book to:
+
+- Provide a comprehensive theoretical foundation for deep learning
+- Bridge the gap between research and practice
+- Enable readers to contribute to the field
+- Serve as both textbook and reference
+
+This companion aims to make that knowledge even more accessible through visual learning aids and structured guidance.

@@ -1,0 +1,102 @@
+---
+title: Backpropagation
+description: The learning algorithm that makes training deep neural networks possible through efficient gradient computation using the chain rule.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Backpropagation
+
+## What Is Backpropagation?
+
+Backpropagation is an efficient algorithm for computing gradients in neural networks. It applies the **chain rule** of calculus to compute how each parameter contributes to the final loss.
+
+## The Chain Rule
+
+```mermaid
+flowchart LR
+    A["x"] --> B["f"]
+    B --> C["g"]
+    C --> D["h"]
+    D --> E["L"]
+
+    F["dL/dx"] --> G["dL/dh * dh/dg * dg/df * df/dx"]
+
+    style A fill:#4f46e5,color:#fff
+    style E fill:#10b981,color:#fff
+```
+
+## Forward vs Backward Pass
+
+```mermaid
+flowchart TD
+    subgraph "Forward Pass"
+        A["Input"] --> B["Layer 1"]
+        B --> C["Layer 2"]
+        C --> D["Output"]
+        D --> E["Compute Loss"]
+    end
+
+    subgraph "Backward Pass"
+        E --> F["dL/dW3"]
+        F --> G["dL/dW2"]
+        G --> H["dL/dW1"]
+    end
+
+    style B fill:#4f46e5,color:#fff
+    style C fill:#4f46e5,color:#fff
+```
+
+## How It Works
+
+<CardGrid>
+  <Card title="1. Forward Pass" icon="arrow-right">
+    Compute activations for all layers and calculate the loss.
+  </Card>
+  <Card title="2. Compute Gradients" icon="calculator">
+    Starting from output, apply chain rule backwards through the network.
+  </Card>
+  <Card title="3. Update Weights" icon="refresh-cw">
+    Adjust parameters using gradients and learning rate.
+  </Card>
+</CardGrid>
+
+## Computational Graph
+
+```mermaid
+flowchart TD
+    A["x"] --> D["Mul"]
+    B["W"] --> D
+    D --> E["Add"]
+    C["b"] --> E
+    E --> F["sigma"]
+    F --> G["y_pred"]
+    G --> H["Loss"]
+
+    H -.-> |"dL/dy"| I["Gradients flow
+    backwards"]
+    I -.-> |"dL/dW"| J["Update weights"]
+
+    style D fill:#4f46e5,color:#fff
+    style H fill:#ef4444,color:#fff
+```
+
+## Efficiency Advantage
+
+| Approach | Computations | Scalability |
+|----------|--------------|-------------|
+| Numerical differentiation | O(n) per parameter | Impossible for deep nets |
+| Symbolic differentiation | Exact but complex | Memory explosion |
+| **Backpropagation** | O(1) per parameter | Linear in network size |
+
+## Key Properties
+
+- **Local Computations**: Each layer only needs adjacent layer information
+- **Reusability**: Forward pass values are reused in backward pass
+- **Modularity**: Can compute gradients for any differentiable architecture
+
+## Related Chapters
+
+- [Chapter 6: Deep Feedforward Networks](/chapters/06-deep-feedforward/overview/)
+- [Chapter 8: Optimization](/chapters/08-optimization/overview/)
+- [Chapter 4: Numerical Computation](/chapters/04-numerical-computation/overview/)

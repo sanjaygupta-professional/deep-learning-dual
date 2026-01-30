@@ -1,0 +1,111 @@
+---
+title: Optimization
+description: Algorithms for training deep networks including SGD variants, momentum, adaptive methods, batch normalization, and second-order methods.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Optimization
+
+## What Is Optimization in Deep Learning?
+
+Optimization in deep learning involves finding the network parameters that minimize a loss function. This is challenging due to high dimensionality, non-convexity, and computational constraints.
+
+## The Optimization Problem
+
+```mermaid
+flowchart TD
+    A["Parameters theta"] --> B["Neural Network"]
+    C["Data"] --> B
+    B --> D["Predictions"]
+    D --> E["Loss Function L"]
+
+    F["Goal"] --> G["min L(theta)"]
+
+    style B fill:#4f46e5,color:#fff
+    style G fill:#10b981,color:#fff
+```
+
+## Optimization Challenges
+
+<CardGrid>
+  <Card title="Local Minima" icon="map-pin">
+    Many suboptimal points where optimization can get stuck.
+  </Card>
+  <Card title="Saddle Points" icon="minus">
+    More common than local minima in high dimensions. Gradient is zero but not optimal.
+  </Card>
+  <Card title="Ill-Conditioning" icon="activity">
+    Curvature varies wildly across directions, slowing convergence.
+  </Card>
+  <Card title="Vanishing/Exploding Gradients" icon="arrow-down-up">
+    Gradients become too small or too large in deep networks.
+  </Card>
+</CardGrid>
+
+## Optimizer Evolution
+
+```mermaid
+flowchart LR
+    A["SGD"] --> B["Momentum"]
+    B --> C["Nesterov"]
+    A --> D["AdaGrad"]
+    D --> E["RMSProp"]
+    E --> F["Adam"]
+    B --> F
+    F --> G["AdamW"]
+
+    style F fill:#10b981,color:#fff
+    style G fill:#4f46e5,color:#fff
+```
+
+## Momentum
+
+```mermaid
+flowchart TD
+    A["Initialize v=0"] --> B["Compute Gradient g"]
+    B --> C["v = rho*v - eps*g"]
+    C --> D["theta = theta + v"]
+
+    E["Effect"] --> E1["Accelerate in
+    consistent directions"]
+    E --> E2["Dampen
+    oscillations"]
+
+    style C fill:#4f46e5,color:#fff
+```
+
+## Algorithm Comparison
+
+| Algorithm | Memory | Update Rule | Best For |
+|-----------|--------|-------------|----------|
+| SGD | O(1) | theta -= eps*g | Large batch, convex |
+| Momentum | O(1) | v = rho*v + g, theta -= eps*v | General deep learning |
+| AdaGrad | O(d) | theta -= eps*g/sqrt(sum(g^2)) | Sparse gradients |
+| RMSProp | O(d) | theta -= eps*g/sqrt(moving avg) | Non-stationary |
+| Adam | O(2d) | Momentum + RMSProp | Default choice |
+| AdamW | O(2d) | Adam + decoupled decay | Regularized training |
+
+## Batch Normalization
+
+```mermaid
+flowchart LR
+    A["Layer Input"] --> B["Normalize
+    x_hat = (x-mu)/sigma"]
+    B --> C["Scale and Shift
+    y = gamma*x_hat + beta"]
+    C --> D["Activation"]
+
+    E["Benefits"] --> E1["Stable training"]
+    E --> E2["Higher learning rates"]
+    E --> E3["Regularization effect"]
+
+    style B fill:#4f46e5,color:#fff
+    style C fill:#4f46e5,color:#fff
+```
+
+## Related Chapters
+
+- [Chapter 4: Numerical Computation](/chapters/04-numerical-computation/overview/)
+- [Chapter 8: Optimization for Training Deep Models](/chapters/08-optimization/overview/)
+- [Chapter 11: Practical Methodology](/chapters/11-practical-methodology/overview/)

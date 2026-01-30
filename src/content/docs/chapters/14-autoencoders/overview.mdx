@@ -1,0 +1,140 @@
+---
+title: Chapter 14 - Autoencoders
+description: Autoencoder architectures, denoising autoencoders, sparse autoencoders, variational autoencoders, and representation learning through reconstruction.
+---
+
+# Chapter 14: Autoencoders
+
+## Overview
+
+Autoencoders are neural networks trained to copy their input to their output through a compressed representation. This chapter explores how autoencoders learn useful data representations and their variants for different learning objectives.
+
+## Autoencoder Architecture
+
+```mermaid
+flowchart LR
+    A["Input x"] --> B["Encoder
+    f(x)"]
+    B --> C["Code h"]
+    C --> D["Decoder
+    g(h)"]
+    D --> E["Reconstruction
+    x_hat"]
+
+    subgraph "Training Objective"
+        F["min L(x, g(f(x)))"]
+    end
+
+    G["Bottleneck"] -.-> C
+    G -.-> |"forces"| H["Compression and
+    Feature Learning"]
+
+    style B fill:#4f46e5,color:#fff
+    style C fill:#f59e0b,color:#000
+    style D fill:#4f46e5,color:#fff
+```
+
+## Key Themes
+
+- **Undercomplete Autoencoders**: Learning compressed representations
+- **Regularized Autoencoders**: Denoising, contractive, sparse variants
+- **Representational Power**: Autoencoders vs PCA
+- **Stochastic Encoders/Decoders**: Probabilistic perspective
+- **Variational Autoencoders**: Generative models with learned latent spaces
+- **Manifold Learning**: Capturing data structure
+
+## Autoencoder Variants
+
+```mermaid
+flowchart TD
+    A["Autoencoders"] --> B["Undercomplete"]
+    A --> C["Denoising"]
+    A --> D["Sparse"]
+    A --> E["Contractive"]
+    A --> F["Variational VAE"]
+
+    B --> B1["Simple bottleneck"]
+    C --> C1["Reconstruct from
+    corrupted input"]
+    D --> D1["L1 sparsity on
+    activations"]
+    E --> E1["Penalize derivative
+    of encoder"]
+    F --> F1["Probabilistic
+    latent space"]
+
+    style F fill:#10b981,color:#fff
+```
+
+## Denoising Autoencoder
+
+```mermaid
+flowchart LR
+    A["Clean x"] --> B["Corrupt
+    x_tilde ~ C(x)"]
+    B --> C["Encoder"]
+    C --> D["Code"]
+    D --> E["Decoder"]
+    E --> F["Reconstruct x"]
+
+    G["Learning"] --> H["Learn robust
+    features"]
+    H --> I["Ignore noise
+    capture signal"]
+
+    style B fill:#ef4444,color:#fff
+    style F fill:#10b981,color:#fff
+```
+
+## Variational Autoencoder (VAE)
+
+```mermaid
+flowchart TD
+    A["Input x"] --> B["Encoder Network"]
+    B --> C["mu(x)"]
+    B --> D["sigma(x)"]
+
+    C --> E["Sample z ~ N(mu, sigma)"]
+    D --> E
+
+    E --> F["Decoder Network"]
+    F --> G["Reconstruct x"]
+
+    H["Loss Function"] --> I["Reconstruction
+    -log p(x|z)"]
+    H --> J["KL Divergence
+    DKL(q(z|x)||p(z))"]
+
+    K["Properties"] --> K1["Smooth latent
+    space"]
+    K --> K2["Generate new
+    samples"]
+
+    style E fill:#4f46e5,color:#fff
+    style H fill:#10b981,color:#fff
+```
+
+## Use Cases
+
+| Variant | Primary Use | Key Benefit |
+|---------|-------------|-------------|
+| Undercomplete | Dimensionality reduction | Non-linear PCA |
+| Denoising | Feature learning | Robust representations |
+| Sparse | Dictionary learning | Interpretable features |
+| VAE | Generative modeling | Learned latent space |
+| Contractive | Invariant features | Smooth encodings |
+
+## Related Concepts
+
+- [Autoencoders](/concepts/autoencoders/) - Core concept deep-dive
+- [Generative Models](/concepts/generative-models/) - VAEs as generators
+- [Representation Learning](/concepts/representation-learning/) - The underlying goal
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| Read Original | [Chapter 14 - Autoencoders](/read/14-autoencoders) |
+| Read Side-by-Side | [Chapter 14 - Side by Side](/side-by-side/14-autoencoders) |
+| Previous | [Chapter 13 - Linear Factor Models](/chapters/13-linear-factor-models/overview/) |
+| Next | [Chapter 15 - Representation Learning](/chapters/15-representation-learning/overview/) |

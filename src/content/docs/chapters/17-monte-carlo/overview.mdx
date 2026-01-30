@@ -1,0 +1,128 @@
+---
+title: Chapter 17 - Monte Carlo Methods
+description: Sampling algorithms, Markov Chain Monte Carlo, importance sampling, and approximate inference through stochastic simulation.
+---
+
+# Chapter 17: Monte Carlo Methods
+
+## Overview
+
+Monte Carlo methods use random sampling to approximate quantities of interest in probabilistic models. This chapter covers sampling algorithms essential for inference and learning in complex models where analytical solutions are intractable.
+
+## Monte Carlo Framework
+
+```mermaid
+flowchart TD
+    A["Target Distribution
+p(x)"] --> B["Sample x_i from p"]
+    B --> C["Estimate Expectations"]
+
+    D["Applications"] --> D1["Inference"]
+    D --> D2["Learning"]
+    D --> D3["Model Comparison"]
+
+    E["Methods"] --> E1["Direct Sampling"]
+    E --> E2["Importance Sampling"]
+    E --> E3["MCMC"]
+
+    style A fill:#4f46e5,color:#fff
+    style C fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **Direct Sampling**: When we can sample directly from the distribution
+- **Importance Sampling**: Estimating expectations from different distributions
+- **Markov Chain Monte Carlo**: Building chains that converge to target
+- **Gibbs Sampling**: Coordinate-wise sampling for structured models
+- **Metropolis-Hastings**: General MCMC with accept/reject mechanism
+- **Annealing Methods**: Escaping local modes
+
+## MCMC Sampling
+
+```mermaid
+flowchart TD
+    A["Initialize x0"] --> B["Propose x_prime from q(x_prime|x)"]
+    B --> C["Compute Acceptance
+alpha = p(x_prime)q(x|x_prime) / p(x)q(x_prime|x)"]
+    C --> D["Sample u from Uniform"]
+    D --> E{"u < alpha?"}
+    E -->|"Yes"| F["Accept x_next = x_prime"]
+    E -->|"No"| G["Reject x_next = x"]
+    F --> H{"Converged?"}
+    G --> H
+    H -->|"No"| B
+    H -->|"Yes"| I["Collect Samples"]
+
+    style B fill:#4f46e5,color:#fff
+    style I fill:#10b981,color:#fff
+```
+
+## Sampling Methods Comparison
+
+| Method | When to Use | Key Feature |
+|--------|-------------|-------------|
+| Direct | Tractable distributions | Exact samples |
+| Rejection | Bounded distributions | Simple but inefficient |
+| Importance | Different proposal available | Weighted samples |
+| Gibbs | Structured models | Coordinate updates |
+| Metropolis-Hastings | General case | Flexible proposals |
+| Hamiltonian | Continuous spaces | Uses gradient info |
+
+## Convergence Diagnostics
+
+```mermaid
+flowchart LR
+    A["MCMC Challenges"] --> B["Burn-in Period"]
+    A --> C["Mixing Rate"]
+    A --> D["Auto-correlation"]
+
+    B --> B1["Discard early
+samples"]
+    C --> C2["Run multiple
+chains"]
+    D --> D1["Thin samples"]
+
+    E["Diagnostics"] --> E1["Gelman-Rubin
+statistic"]
+    E --> E2["Trace plots"]
+    E --> E3["Auto-correlation
+plots"]
+
+    style B fill:#ef4444,color:#fff
+    style C fill:#ef4444,color:#fff
+```
+
+## Applications in Deep Learning
+
+```mermaid
+flowchart TD
+    A["Monte Carlo in DL"] --> B["Bayesian Neural Networks"]
+    A --> C["Variational Inference"]
+    A --> D["Generative Models"]
+
+    B --> B1["Posterior over
+weights"]
+    C --> C2["Stochastic gradient
+estimates"]
+    D --> D3["Training GANs,
+VAEs"]
+
+    style A fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Related Concepts
+
+- [Structured Models](/chapters/16-structured-models/overview/) - Where sampling is needed
+- [Approximate Inference](/chapters/19-approximate-inference/overview/) - Related techniques
+- [Deep Generative Models](/chapters/20-deep-generative/overview/) - Use MCMC
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 17 - Monte Carlo Methods](/read/17-monte-carlo) |
+| ↔️ Read Side-by-Side | [Chapter 17 - Side by Side](/side-by-side/17-monte-carlo) |
+| ⬅️ Previous | [Chapter 16 - Structured Models](/chapters/16-structured-models/overview/) |
+| ➡️ Next | [Chapter 18 - Partition Function](/chapters/18-partition-function/overview/) |

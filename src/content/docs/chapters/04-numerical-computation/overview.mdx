@@ -1,0 +1,110 @@
+---
+title: Chapter 4 - Numerical Computation
+description: Numerical stability, overflow/underflow, conditioning, gradient-based optimization basics, and constrained optimization for deep learning.
+---
+
+# Chapter 4: Numerical Computation
+
+## Overview
+
+Deep learning relies heavily on numerical computation. This chapter addresses the practical challenges of implementing algorithms on digital computers, including numerical stability issues, optimization methods, and techniques for solving systems of equations.
+
+## Numerical Stability Challenges
+
+```mermaid
+flowchart TD
+    A["Numerical Computation"] --> B["Overflow"]
+    A --> C["Underflow"]
+    A --> D["Poor Conditioning"]
+
+    B --> E["Numbers too large
+becomes Infinity"]
+    C --> F["Numbers too small
+becomes Zero"]
+    D --> G["Small input changes
+cause Large output changes"]
+
+    E --> H["Log-Sum-Exp Trick"]
+    F --> I["Careful Normalization"]
+    G --> J["Regularization"]
+
+    style A fill:#4f46e5,color:#fff
+    style H fill:#10b981,color:#fff
+    style I fill:#10b981,color:#fff
+    style J fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **Overflow and Underflow**: Dealing with numbers at the extremes of floating-point representation
+- **Poor Conditioning**: When small input perturbations cause large output changes
+- **Gradient-Based Optimization**: Finding minima through iterative descent
+- **Constrained Optimization**: Optimization with constraints using Lagrange multipliers
+- **Linear Least Squares**: Special case with closed-form solution
+
+## Optimization Landscape
+
+```mermaid
+flowchart LR
+    subgraph "Gradient-Based Methods"
+        A["Gradient Descent"] --> B["Stochastic GD"]
+        B --> C["Mini-batch GD"]
+        A --> D["Newtons Method"]
+    end
+
+    subgraph "Key Concepts"
+        E["Critical Points"]
+        F["Local Minima"]
+        G["Saddle Points"]
+        H["Plateaus"]
+    end
+
+    B --> E
+    E --> F
+    E --> G
+    D -.-> |"uses"| I["Hessian Matrix"]
+
+    style C fill:#4f46e5,color:#fff
+    style G fill:#f59e0b,color:#000
+```
+
+## Practical Numerical Tips
+
+| Issue | Solution | Example |
+|-------|----------|---------|
+| Softmax overflow | Subtract max before exp | `softmax(x) = exp(x-max) / sum(exp(x-max))` |
+| Log(0) in likelihood | Add epsilon or use log-space | Cross-entropy with logits |
+| Gradient explosion | Gradient clipping | `g = min(g, threshold)` |
+| Gradient vanishing | Skip connections, normalization | ResNet, BatchNorm |
+
+## The Optimization Loop
+
+```mermaid
+flowchart TD
+    A["Initialize Parameters"] --> B["Compute Forward Pass"]
+    B --> C["Calculate Loss"]
+    C --> D["Backward Pass
+Compute Gradients"]
+    D --> E["Update Parameters"]
+    E --> |"converged?"| F{"Done?"}
+    F -->|"No"| B
+    F -->|"Yes"| G["Return Solution"]
+
+    style E fill:#4f46e5,color:#fff
+    style G fill:#10b981,color:#fff
+```
+
+## Related Concepts
+
+- [Optimization](/concepts/optimization/) - Deeper dive into training algorithms
+- [Gradient Descent](/concepts/gradient-descent/) - Core optimization method
+- [Regularization](/concepts/regularization/) - Addresses poor conditioning
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 4 - Numerical Computation](/read/04-numerical-computation) |
+| ↔️ Read Side-by-Side | [Chapter 4 - Side by Side](/side-by-side/04-numerical-computation) |
+| ⬅️ Previous | [Chapter 3 - Probability](/chapters/03-probability/overview/) |
+| ➡️ Next | [Chapter 5 - ML Basics](/chapters/05-ml-basics/overview/) |

@@ -1,0 +1,124 @@
+---
+title: Regularization
+description: Techniques to prevent overfitting and improve generalization including L2/L1 regularization, dropout, data augmentation, and early stopping.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Regularization
+
+## What Is Regularization?
+
+Regularization encompasses all strategies that reduce test error, possibly at the expense of increased training error. It's essential for building models that generalize well to unseen data.
+
+## The Overfitting Problem
+
+```mermaid
+flowchart LR
+    A["Model Complexity"] --> B["Underfitting"]
+    A --> C["Good Fit"]
+    A --> D["Overfitting"]
+
+    B --> B1["High bias
+    miss patterns"]
+    C --> C2["Balanced
+    generalizes"]
+    D --> D3["High variance
+    memorize noise"]
+
+    style C fill:#10b981,color:#fff
+    style D fill:#ef4444,color:#fff
+```
+
+## Regularization Techniques
+
+<CardGrid>
+  <Card title="L2 Regularization" icon="target">
+    Penalizes large weights. Also called weight decay. Encourages smooth functions.
+  </Card>
+  <Card title="L1 Regularization" icon="filter">
+    Encourages sparsity. Drives unimportant weights to exactly zero.
+  </Card>
+  <Card title="Dropout" icon="shuffle">
+    Randomly drops neurons during training. Approximates model averaging.
+  </Card>
+  <Card title="Early Stopping" icon="clock">
+    Halt training when validation performance stops improving.
+  </Card>
+</CardGrid>
+
+## Dropout Mechanism
+
+```mermaid
+flowchart TD
+    subgraph "Training"
+        A["Layer Output"] --> B["Random Mask"]
+        B --> C["Drop 50% units"]
+        C --> D["Scaled Output"]
+    end
+
+    subgraph "Testing"
+        E["Layer Output"] --> F["Use All Units"]
+        F --> G["Scale by p"]
+    end
+
+    H["Ensemble Effect"] -.-> |"training time
+    average"| I["2^N subnetworks"]
+
+    style B fill:#4f46e5,color:#fff
+```
+
+## Regularization Methods Compared
+
+| Method | Mechanism | Best For |
+|--------|-----------|----------|
+| L2 (Weight Decay) | Penalize norm(w)^2 | General overfitting |
+| L1 | Penalize norm(w)_1 | Feature selection |
+| Dropout | Random unit masking | Deep networks |
+| Early Stopping | Limit training iterations | Limited compute |
+| Data Augmentation | Artificial data expansion | Images, audio |
+| Batch Norm | Normalize activations | Deep networks |
+
+## Data Augmentation
+
+```mermaid
+flowchart LR
+    A["Original Image"] --> B["Transformations"]
+    B --> C["Rotate"]
+    B --> D["Flip"]
+    B --> E["Zoom"]
+    B --> F["Color jitter"]
+
+    C --> G["Augmented Dataset"]
+    D --> G
+    E --> G
+    F --> G
+
+    H["Same label
+    new sample"] -.-> G
+
+    style G fill:#10b981,color:#fff
+```
+
+## Bias-Variance Tradeoff
+
+```mermaid
+flowchart TD
+    A["Total Error"] --> B["Bias^2"]
+    A --> C["Variance"]
+    A --> D["Noise"]
+
+    E["Regularization"] --> |"increases"| B
+    E --> |"decreases"| C
+
+    F["Optimal"] --> G["Minimize
+    Bias^2 + Variance"]
+
+    style A fill:#4f46e5,color:#fff
+    style G fill:#10b981,color:#fff
+```
+
+## Related Chapters
+
+- [Chapter 5: Machine Learning Basics](/chapters/05-ml-basics/overview/)
+- [Chapter 7: Regularization for Deep Learning](/chapters/07-regularization/overview/)

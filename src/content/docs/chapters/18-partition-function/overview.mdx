@@ -1,0 +1,132 @@
+---
+title: Chapter 18 - Confronting the Partition Function
+description: Intractable partition functions, contrastive divergence, noise-contrastive estimation, and score matching for energy-based models.
+---
+
+# Chapter 18: Confronting the Partition Function
+
+## Overview
+
+Many powerful probabilistic models require computing partition functions that are intractable to evaluate exactly. This chapter explores techniques for learning and inference when the partition function presents computational challenges.
+
+## The Partition Function Challenge
+
+```mermaid
+flowchart TD
+    A["Energy Model
+p(x) = exp(-E(x))/Z"] --> B["Z = integral of exp(-E(x))dx"]
+    B --> C{"Intractable?"}
+
+    C -->|"Yes"| D["Sampling Required"]
+    C -->|"No"| E["Direct Computation"]
+
+    D --> D1["Monte Carlo"]
+    D --> D2["Variational"]
+    D --> D3["Approximate"]
+
+    E --> E1["Tractable subset"]
+
+    style A fill:#4f46e5,color:#fff
+    style B fill:#ef4444,color:#fff
+```
+
+## Key Themes
+
+- **The Partition Function**: Normalization constant in energy-based models
+- **Stochastic Maximum Likelihood**: Approximating gradients with MCMC
+- **Contrastive Divergence**: Fast approximate learning for RBMs
+- **Pseudo-Likelihood**: Local approximations avoiding global normalization
+- **Score Matching**: Learning without computing Z
+- **Noise-Contrastive Estimation**: Learning by discriminating from noise
+
+## Contrastive Divergence (CD-k)
+
+```mermaid
+flowchart TD
+    A["Data Sample v0"] --> B["Gibbs Sampling
+k steps"]
+    B --> C["Reconstruction vk"]
+
+    D["CD Update"] --> E["dL/dW approx
+v0*h0T - vk*hkT"]
+
+    F["k=1 is common"] --> G["Biased but
+works well"]
+
+    H["Persistent CD"] --> I["Keep chains
+between updates"]
+
+    style B fill:#4f46e5,color:#fff
+    style I fill:#10b981,color:#fff
+```
+
+## Alternatives to Computing Z
+
+| Method | Approach | Use Case |
+|--------|----------|----------|
+| Contrastive Divergence | Short MCMC chains | RBMs, quick training |
+| Score Matching | Match score functions | Continuous data |
+| NCE | Noise discrimination | When noise model easy |
+| Importance Sampling | Weighted samples | Proposal close to target |
+| Annealed Importance | Bridging distributions | Accurate Z estimation |
+
+## Noise-Contrastive Estimation (NCE)
+
+```mermaid
+flowchart LR
+    A["Data samples"] --> C["Classifier"]
+    B["Noise samples"] --> C
+
+    C --> D["Is it data
+or noise?"]
+
+    E["Learning"] --> F["Model learns to
+distinguish"]
+    F --> G["Implicitly learns
+p(x)"]
+
+    H["Benefit"] --> I["No direct Z
+computation"]
+
+    style C fill:#4f46e5,color:#fff
+    style G fill:#10b981,color:#fff
+```
+
+## Learning Landscape
+
+```mermaid
+flowchart TD
+    A["Energy Model
+Learning"] --> B["Maximum Likelihood"]
+    A --> C["Approximate ML"]
+    A --> D["Alternative Criteria"]
+
+    B --> B1["Requires Z"]
+    C --> C1["CD, SML"]
+    D --> D1["Score Matching"]
+    D --> D2["NCE"]
+    D --> D3["Pseudo-Likelihood"]
+
+    E["Trade-offs"] --> E1["Exactness vs
+computation"]
+    E --> F2["Bias vs
+variance"]
+
+    style A fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## Related Concepts
+
+- [Monte Carlo Methods](/chapters/17-monte-carlo/overview/) - Sampling solutions
+- [Approximate Inference](/chapters/19-approximate-inference/overview/) - Related challenges
+- [Deep Generative Models](/chapters/20-deep-generative/overview/) - Energy-based models
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 18 - Partition Function](/read/18-partition-function) |
+| ↔️ Read Side-by-Side | [Chapter 18 - Side by Side](/side-by-side/18-partition-function) |
+| ⬅️ Previous | [Chapter 17 - Monte Carlo](/chapters/17-monte-carlo/overview/) |
+| ➡️ Next | [Chapter 19 - Approximate Inference](/chapters/19-approximate-inference/overview/) |

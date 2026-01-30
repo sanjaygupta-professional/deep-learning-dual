@@ -1,0 +1,111 @@
+---
+title: Gradient Descent
+description: The fundamental optimization algorithm for training neural networks through iterative parameter updates in the direction of steepest descent.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# Gradient Descent
+
+## What Is Gradient Descent?
+
+Gradient descent is an iterative optimization algorithm that minimizes a function by moving in the direction of steepest descent (negative gradient). It's the workhorse of neural network training.
+
+## The Update Rule
+
+```mermaid
+flowchart LR
+    A["theta_old"] --> B["Compute grad L"]
+    B --> C["Update - theta = theta - alpha*gradL"]
+    C --> D["theta_new"]
+
+    E["Learning Rate alpha"] -.-> |"controls step size"| C
+
+    style B fill:#4f46e5,color:#fff
+    style C fill:#10b981,color:#fff
+```
+
+## Types of Gradient Descent
+
+```mermaid
+flowchart TD
+    A["Gradient Descent"] --> B["Batch GD"]
+    A --> C["Stochastic GD"]
+    A --> D["Mini-batch GD"]
+
+    B --> B1["Full dataset
+    Stable but slow"]
+    C --> C1["Single sample
+    Noisy but fast"]
+    D --> D1["Small batch
+    Best of both"]
+
+    style D fill:#10b981,color:#fff
+```
+
+## Variants and Enhancements
+
+<CardGrid>
+  <Card title="Momentum" icon="wind">
+    Accumulates velocity to accelerate in consistent directions and dampen oscillations.
+  </Card>
+  <Card title="AdaGrad" icon="settings">
+    Adapts learning rate per parameter based on historical gradients.
+  </Card>
+  <Card title="RMSProp" icon="activity">
+    Fixes AdaGrad's aggressive learning rate decay with moving average.
+  </Card>
+  <Card title="Adam" icon="zap">
+    Combines momentum and adaptive learning rates; the default choice for most tasks.
+  </Card>
+</CardGrid>
+
+## Optimization Landscape
+
+```mermaid
+flowchart TD
+    A["Loss Surface"] --> B["Global Minimum"]
+    A --> C["Local Minima"]
+    A --> D["Saddle Points"]
+    A --> E["Plateaus"]
+
+    B --> B1["Target"]
+    C --> C1["May be acceptable"]
+    D --> D2["More common in high-D"]
+    E --> E3["Slow progress"]
+
+    style B fill:#10b981,color:#fff
+    style D fill:#f59e0b,color:#000
+```
+
+## Learning Rate Impact
+
+| Learning Rate | Effect | When to Use |
+|---------------|--------|-------------|
+| Too large | Oscillation, divergence | Never |
+| Just right | Smooth convergence | Ideal |
+| Too small | Slow convergence | Fine-tuning |
+| Decay schedule | Balanced exploration/exploitation | Default |
+
+## Challenges and Solutions
+
+```mermaid
+flowchart TD
+    A["Training Challenges"] --> B["Local Minima"]
+    A --> C["Saddle Points"]
+    A --> D["Ill-conditioning"]
+
+    B --> B1["Multiple random
+    initializations"]
+    C --> C2["Momentum helps
+    escape"]
+    D --> D3["Adaptive methods
+    normalize"]
+
+    style A fill:#4f46e5,color:#fff
+```
+
+## Related Chapters
+
+- [Chapter 4: Numerical Computation](/chapters/04-numerical-computation/overview/)
+- [Chapter 8: Optimization for Training Deep Models](/chapters/08-optimization/overview/)

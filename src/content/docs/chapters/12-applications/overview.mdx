@@ -1,0 +1,138 @@
+---
+title: Chapter 12 - Applications
+description: Real-world applications of deep learning in computer vision, speech recognition, NLP, recommender systems, and other domains.
+---
+
+# Chapter 12: Applications
+
+## Overview
+
+Deep learning has transformed numerous industries. This chapter surveys major application areas, describing how deep learning techniques are applied to real-world problems and the unique challenges each domain presents.
+
+## Application Landscape
+
+```mermaid
+mindmap
+  root((Deep Learning
+Applications))
+    Computer Vision
+      Image Classification
+      Object Detection
+      Segmentation
+      Face Recognition
+      Style Transfer
+    Speech
+      Recognition
+      Synthesis
+      Speaker ID
+      Music Generation
+    NLP
+      Translation
+      Sentiment Analysis
+      Question Answering
+      Text Generation
+    Other Domains
+      Recommender Systems
+      Medical Diagnosis
+      Game Playing
+      Robotics
+```
+
+## Key Themes
+
+- **Computer Vision**: From ImageNet to real-world deployment
+- **Speech Recognition**: End-to-end acoustic modeling
+- **Natural Language Processing**: Word embeddings to transformers
+- **Recommender Systems**: Collaborative and content-based filtering
+- **Structured Prediction**: Outputs with complex dependencies
+- **Knowledge Representation**: Reasoning with learned representations
+
+## Vision Pipeline Evolution
+
+```mermaid
+flowchart LR
+    A["Hand-crafted
+Features
+SIFT, HOG"] --> B["CNN Features
+AlexNet, VGG"]
+    B --> C["End-to-End
+Detection/Seg"]
+    C --> D["Transformer
+Vision Models"]
+
+    B -.-> |"feature learning"| E["Representation"]
+    C -.-> |"multi-task"| F["Unified architectures"]
+
+    style B fill:#4f46e5,color:#fff
+    style D fill:#10b981,color:#fff
+```
+
+## NLP Revolution
+
+| Era | Approach | Key Innovation |
+|-----|----------|----------------|
+| Pre-2013 | N-grams, TF-IDF | Statistical language models |
+| 2013-2017 | Word2Vec, RNNs | Dense word embeddings |
+| 2017-2020 | LSTM, Attention | Sequence-to-sequence |
+| 2020+ | Transformers | Self-attention, BERT, GPT |
+
+## End-to-End Speech Recognition
+
+```mermaid
+flowchart LR
+    A["Audio Signal"] --> B["Feature Extraction
+MFCC/Spectrogram"]
+    B --> C["Acoustic Model
+Deep CNN/RNN"]
+    C --> D["Language Model
+RNN/Transformer"]
+    D --> E["Text Output"]
+
+    F["Traditional"] -.-> |"separate
+components"| G["Pipeline"]
+    A -.-> |"end-to-end"| H["Single Network"]
+    H --> E
+
+    style C fill:#4f46e5,color:#fff
+    style H fill:#10b981,color:#fff
+```
+
+## Recommender Systems
+
+```mermaid
+flowchart TD
+    A["Users"] --> C["Interaction Matrix"]
+    B["Items"] --> C
+
+    C --> D["Matrix Factorization"]
+    C --> E["Neural Collaborative Filtering"]
+    C --> F["Two-Tower Models"]
+
+    D --> G["Latent Factors"]
+    E --> H["Non-linear
+interactions"]
+    F --> I["User and Item
+Embeddings"]
+
+    G --> J["Recommendations"]
+    H --> J
+    I --> J
+
+    style E fill:#4f46e5,color:#fff
+    style J fill:#10b981,color:#fff
+```
+
+## Related Concepts
+
+- [CNN](/concepts/cnn/) - Computer vision backbone
+- [RNN](/concepts/rnn/) - Sequential data processing
+- [Representation Learning](/concepts/representation-learning/) - Universal applicability
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 12 - Applications](/read/12-applications) |
+| ↔️ Read Side-by-Side | [Chapter 12 - Side by Side](/side-by-side/12-applications) |
+| ⬅️ Previous | [Chapter 11 - Practical Methodology](/chapters/11-practical-methodology/overview/) |
+| ➡️ Next | [Chapter 13 - Linear Factor Models](/chapters/13-linear-factor-models/overview/) |

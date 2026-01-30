@@ -1,0 +1,929 @@
+---
+// Deep Learning Dual Companion - Landing Page
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Learning — Dual Learning Companion</title>
+  <meta name="description" content="A dual-reader learning companion for Deep Learning by Ian Goodfellow, Yoshua Bengio, and Aaron Courville" />
+
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* CSS Variables for Deep Learning Theme */
+    :root {
+      --bg-dark: #0a0a0b;
+      --bg-section: #111113;
+      --bg-card: rgba(255,255,255,0.02);
+      --text-primary: #f5f5f5;
+      --text-secondary: #a0a0a0;
+      --text-muted: #666;
+
+      /* Deep Learning Tech Color Palette */
+      --concept-primary: #00d4ff;
+      --concept-secondary: #7c3aed;
+      --concept-tertiary: #10b981;
+      --accent: #00d4ff;
+      --accent-glow: rgba(0, 212, 255, 0.3);
+      --neural-blue: #0066ff;
+      --neural-cyan: #00d4ff;
+      --neural-purple: #7c3aed;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Instrument Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: 
+        radial-gradient(ellipse at 20% 50%, rgba(0, 102, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
+        var(--bg-dark);
+    }
+
+    /* Neural Network Visualization */
+    .neural-visualization {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+      max-width: 1200px;
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .neural-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .neural-node {
+      fill: var(--neural-cyan);
+      filter: drop-shadow(0 0 8px var(--neural-cyan));
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .neural-node:nth-child(odd) { animation-delay: 0.5s; }
+    .neural-node:nth-child(even) { animation-delay: 1s; }
+
+    .neural-connection {
+      stroke: var(--neural-blue);
+      stroke-width: 1;
+      opacity: 0.3;
+      animation: flow 4s linear infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    @keyframes flow {
+      0% { stroke-dashoffset: 100; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 12vw, 8rem);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #fff 0%, var(--neural-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 80px rgba(0, 212, 255, 0.3);
+    }
+
+    .subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3rem;
+      font-weight: 500;
+    }
+
+    .quote-section {
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      padding: 2rem;
+      border: 1px solid rgba(0, 212, 255, 0.15);
+      border-radius: 8px;
+      background: rgba(0, 212, 255, 0.03);
+      backdrop-filter: blur(10px);
+    }
+
+    .quote {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .authors {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .author-name {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .book-title-attr {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* CTA Buttons */
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--neural-blue) 100%);
+      color: #0a0a0b;
+      padding: 1rem 2.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      padding: 1rem 2.5rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(0, 212, 255, 0.05);
+    }
+
+    /* Reading Mode Cards */
+    .reading-modes {
+      padding: 6rem 2rem;
+      background: var(--bg-section);
+    }
+
+    .reading-modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .mode-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mode-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(0, 212, 255, 0.1);
+    }
+
+    .mode-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .mode-card.mode-original::before { background: linear-gradient(90deg, #10b981, #00d4ff); }
+    .mode-card.mode-companion::before { background: linear-gradient(90deg, #00d4ff, #7c3aed); }
+    .mode-card.mode-sidebyside::before { background: linear-gradient(90deg, #7c3aed, #f59e0b); }
+
+    .mode-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .mode-original .mode-icon { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.2); }
+    .mode-companion .mode-icon { background: rgba(0, 212, 255, 0.1); border-color: rgba(0, 212, 255, 0.2); }
+    .mode-sidebyside .mode-icon { background: rgba(124, 58, 237, 0.1); border-color: rgba(124, 58, 237, 0.2); }
+
+    .mode-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .mode-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .mode-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Sections */
+    section { padding: 6rem 2rem; }
+    .section-dark { background: var(--bg-section); }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-style: italic;
+      text-align: center;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 3.5rem;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    /* Book Parts Grid */
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .part-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-left: 3px solid var(--concept-primary);
+      padding: 2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      border-radius: 0 8px 8px 0;
+      position: relative;
+    }
+
+    .part-card:hover {
+      background: rgba(255,255,255,0.04);
+      transform: translateX(6px);
+      border-color: rgba(0, 212, 255, 0.2);
+    }
+
+    .part-card:nth-child(2) { border-left-color: var(--concept-secondary); }
+    .part-card:nth-child(3) { border-left-color: var(--concept-tertiary); }
+
+    .part-number {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: rgba(255,255,255,0.06);
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .part-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+      padding-right: 3rem;
+    }
+
+    .part-chapters {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .part-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .chapter-list {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Core Concepts Grid */
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .concept-card {
+      background: var(--bg-dark);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .concept-card:hover { 
+      background: rgba(0, 212, 255, 0.05);
+    }
+
+    .concept-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 1rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.15);
+    }
+
+    .concept-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .concept-brief {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Learning Paths */
+    .paths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .path-card {
+      background: var(--bg-dark);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .path-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .path-card:hover { 
+      border-color: rgba(0, 212, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .path-card:hover::before {
+      opacity: 1;
+    }
+
+    .path-level {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+    }
+
+    .path-card:nth-child(1) .path-level { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+    .path-card:nth-child(2) .path-level { background: rgba(0, 212, 255, 0.1); color: #00d4ff; }
+    .path-card:nth-child(3) .path-level { background: rgba(124, 58, 237, 0.1); color: #a78bfa; }
+
+    .path-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .path-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .path-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Final CTA */
+    .final-cta {
+      text-align: center;
+      padding: 8rem 2rem;
+      background: 
+        radial-gradient(ellipse at 50% 100%, rgba(0, 212, 255, 0.08) 0%, transparent 60%),
+        var(--bg-dark);
+    }
+
+    .final-cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-style: italic;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .final-cta p {
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      background: var(--bg-section);
+    }
+
+    footer a { 
+      color: var(--text-secondary); 
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer a:hover { color: var(--accent); }
+
+    /* Scroll Animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .hero { padding: 3rem 1.5rem; }
+      .hero h1 { font-size: clamp(2.5rem, 12vw, 4rem); }
+      .quote { font-size: 1.1rem; }
+      .quote-section { padding: 1.5rem; }
+      
+      .reading-modes-grid,
+      .parts-grid,
+      .paths-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .concepts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta-group {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+      }
+
+      section { padding: 4rem 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .concepts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-card,
+      .part-card,
+      .path-card {
+        padding: 1.75rem;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      
+      .neural-node { animation: none; }
+      .neural-connection { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <!-- Neural Network Background Visualization -->
+    <div class="neural-visualization">
+      <svg class="neural-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+        <!-- Connections -->
+        <g class="connections">
+          <!-- Input to Hidden Layer 1 -->
+          <line class="neural-connection" x1="150" y1="150" x2="350" y2="100" />
+          <line class="neural-connection" x1="150" y1="150" x2="350" y2="200" />
+          <line class="neural-connection" x1="150" y1="150" x2="350" y2="300" />
+          <line class="neural-connection" x1="150" y1="250" x2="350" y2="100" />
+          <line class="neural-connection" x1="150" y1="250" x2="350" y2="200" />
+          <line class="neural-connection" x1="150" y1="250" x2="350" y2="300" />
+          <line class="neural-connection" x1="150" y1="350" x2="350" y2="100" />
+          <line class="neural-connection" x1="150" y1="350" x2="350" y2="200" />
+          <line class="neural-connection" x1="150" y1="350" x2="350" y2="300" />
+          <line class="neural-connection" x1="150" y1="450" x2="350" y2="100" />
+          <line class="neural-connection" x1="150" y1="450" x2="350" y2="200" />
+          <line class="neural-connection" x1="150" y1="450" x2="350" y2="300" />
+          
+          <!-- Hidden Layer 1 to Hidden Layer 2 -->
+          <line class="neural-connection" x1="350" y1="100" x2="550" y2="150" />
+          <line class="neural-connection" x1="350" y1="100" x2="550" y2="250" />
+          <line class="neural-connection" x1="350" y1="100" x2="550" y2="350" />
+          <line class="neural-connection" x1="350" y1="200" x2="550" y2="150" />
+          <line class="neural-connection" x1="350" y1="200" x2="550" y2="250" />
+          <line class="neural-connection" x1="350" y1="200" x2="550" y2="350" />
+          <line class="neural-connection" x1="350" y1="300" x2="550" y2="150" />
+          <line class="neural-connection" x1="350" y1="300" x2="550" y2="250" />
+          <line class="neural-connection" x1="350" y1="300" x2="550" y2="350" />
+          
+          <!-- Hidden Layer 2 to Output -->
+          <line class="neural-connection" x1="550" y1="150" x2="700" y2="200" />
+          <line class="neural-connection" x1="550" y1="150" x2="700" y2="300" />
+          <line class="neural-connection" x1="550" y1="150" x2="700" y2="400" />
+          <line class="neural-connection" x1="550" y1="250" x2="700" y2="200" />
+          <line class="neural-connection" x1="550" y1="250" x2="700" y2="300" />
+          <line class="neural-connection" x1="550" y1="250" x2="700" y2="400" />
+          <line class="neural-connection" x1="550" y1="350" x2="700" y2="200" />
+          <line class="neural-connection" x1="550" y1="350" x2="700" y2="300" />
+          <line class="neural-connection" x1="550" y1="350" x2="700" y2="400" />
+        </g>
+        
+        <!-- Nodes -->
+        <g class="nodes">
+          <!-- Input Layer -->
+          <circle class="neural-node" cx="150" cy="150" r="8" />
+          <circle class="neural-node" cx="150" cy="250" r="8" />
+          <circle class="neural-node" cx="150" cy="350" r="8" />
+          <circle class="neural-node" cx="150" cy="450" r="8" />
+          
+          <!-- Hidden Layer 1 -->
+          <circle class="neural-node" cx="350" cy="100" r="10" />
+          <circle class="neural-node" cx="350" cy="200" r="10" />
+          <circle class="neural-node" cx="350" cy="300" r="10" />
+          
+          <!-- Hidden Layer 2 -->
+          <circle class="neural-node" cx="550" cy="150" r="10" />
+          <circle class="neural-node" cx="550" cy="250" r="10" />
+          <circle class="neural-node" cx="550" cy="350" r="10" />
+          
+          <!-- Output Layer -->
+          <circle class="neural-node" cx="700" cy="200" r="8" />
+          <circle class="neural-node" cx="700" cy="300" r="8" />
+          <circle class="neural-node" cx="700" cy="400" r="8" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <h1>Deep Learning</h1>
+      <p class="subtitle">Dual Learning Companion</p>
+
+      <div class="quote-section">
+        <blockquote class="quote">
+          "The quintessential deep learning textbook that provides both theoretical foundations and practical insights."
+        </blockquote>
+        <div class="authors">
+          <span class="author-name">Ian Goodfellow, Yoshua Bengio & Aaron Courville</span>
+          <p class="book-title-attr">Authors of Deep Learning — MIT Press</p>
+        </div>
+      </div>
+
+      <div class="cta-group">
+        <a href="/read/side-by-side/01-introduction/" class="btn-primary">Read Side-by-Side</a>
+        <a href="/overview/" class="btn-secondary">Explore Companion</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- READING MODE SELECTION -->
+  <section class="reading-modes">
+    <h2 class="section-title">Choose Your Reading Experience</h2>
+    <p class="section-subtitle">
+      Three ways to engage with Deep Learning — choose the mode that fits your learning style.
+    </p>
+    <div class="reading-modes-grid">
+      <a href="/read/original/01-introduction/" class="mode-card mode-original fade-in">
+        <div class="mode-icon">&#x1f4d6;</div>
+        <p class="mode-label">Mode 1</p>
+        <h3 class="mode-title">Read Original</h3>
+        <p class="mode-desc">
+          A clean, focused e-reader experience. Read the original textbook text
+          with comfortable typography and distraction-free navigation.
+        </p>
+      </a>
+      <a href="/overview/" class="mode-card mode-companion fade-in">
+        <div class="mode-icon">&#x1f4ca;</div>
+        <p class="mode-label">Mode 2</p>
+        <h3 class="mode-title">Read Companion</h3>
+        <p class="mode-desc">
+          Visual learning companion with Mermaid diagrams, concept maps,
+          cross-linked ideas, and guided learning paths.
+        </p>
+      </a>
+      <a href="/read/side-by-side/01-introduction/" class="mode-card mode-sidebyside fade-in">
+        <div class="mode-icon">&#x1f4d1;</div>
+        <p class="mode-label">Mode 3</p>
+        <h3 class="mode-title">Read Side-by-Side</h3>
+        <p class="mode-desc">
+          Original text and visual companion in a split-pane view.
+          Follow along with diagrams as you read each chapter.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- BOOK STRUCTURE / PARTS -->
+  <section>
+    <h2 class="section-title">The Journey Through Three Parts</h2>
+    <p class="section-subtitle">
+      Navigate through 20 chapters covering the foundations, modern practices, and frontiers of deep learning.
+    </p>
+    <div class="parts-grid">
+      <a href="/chapters/01-introduction/overview/" class="part-card fade-in">
+        <span class="part-number">I</span>
+        <h3 class="part-title">Applied Math and ML Basics</h3>
+        <p class="part-chapters">Chapters 1–5</p>
+        <p class="part-desc">
+          Linear algebra, probability theory, numerical computation, and the fundamentals of machine learning that underpin deep learning.
+        </p>
+        <div class="chapter-list">
+          Introduction &rarr; Linear Algebra &rarr; Probability &rarr; Numerical Computation &rarr; ML Basics
+        </div>
+      </a>
+      <a href="/chapters/06-deep-feedforward/overview/" class="part-card fade-in">
+        <span class="part-number">II</span>
+        <h3 class="part-title">Deep Networks: Modern Practices</h3>
+        <p class="part-chapters">Chapters 6–12</p>
+        <p class="part-desc">
+          Deep feedforward networks, regularization, optimization, CNNs, RNNs, and practical methodology for real-world applications.
+        </p>
+        <div class="chapter-list">
+          Feedforward Networks &rarr; Regularization &rarr; Optimization &rarr; CNNs &rarr; RNNs &rarr; Applications
+        </div>
+      </a>
+      <a href="/chapters/13-linear-factor-models/overview/" class="part-card fade-in">
+        <span class="part-number">III</span>
+        <h3 class="part-title">Deep Learning Research</h3>
+        <p class="part-chapters">Chapters 13–20</p>
+        <p class="part-desc">
+          Linear factor models, autoencoders, representation learning, structured probabilistic models, and deep generative models.
+        </p>
+        <div class="chapter-list">
+          Factor Models &rarr; Autoencoders &rarr; Representation &rarr; Graphical Models &rarr; Inference &rarr; Generative Models
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CORE CONCEPTS -->
+  <section class="section-dark">
+    <h2 class="section-title">Core Concepts</h2>
+    <p class="section-subtitle">
+      Master the fundamental ideas and techniques that form the foundation of modern deep learning.
+    </p>
+    <div class="concepts-grid">
+      <a href="/concepts/neural-networks/" class="concept-card fade-in">
+        <div class="concept-icon">&#x1f9e0;</div>
+        <h4 class="concept-name">Neural Networks</h4>
+        <p class="concept-brief">The universal function approximators</p>
+      </a>
+      <a href="/concepts/backpropagation/" class="concept-card fade-in">
+        <div class="concept-icon">&#x2195;&#xfe0f;</div>
+        <h4 class="concept-name">Backpropagation</h4>
+        <p class="concept-brief">Gradient computation across layers</p>
+      </a>
+      <a href="/concepts/optimization/" class="concept-card fade-in">
+        <div class="concept-icon">&#x1f4c8;</div>
+        <h4 class="concept-name">Optimization</h4>
+        <p class="concept-brief">SGD, Adam, and learning strategies</p>
+      </a>
+      <a href="/concepts/regularization/" class="concept-card fade-in">
+        <div class="concept-icon">&#x1f39f;&#xfe0f;</div>
+        <h4 class="concept-name">Regularization</h4>
+        <p class="concept-brief">Preventing overfitting techniques</p>
+      </a>
+      <a href="/concepts/cnn/" class="concept-card fade-in">
+        <div class="concept-icon">&#x1f5bc;&#xfe0f;</div>
+        <h4 class="concept-name">CNNs</h4>
+        <p class="concept-brief">Convolutional neural networks</p>
+      </a>
+      <a href="/concepts/rnn/" class="concept-card fade-in">
+        <div class="concept-icon">&#x23f3;</div>
+        <h4 class="concept-name">RNNs</h4>
+        <p class="concept-brief">Sequential and temporal modeling</p>
+      </a>
+      <a href="/concepts/autoencoders/" class="concept-card fade-in">
+        <div class="concept-icon">&#x1f504;</div>
+        <h4 class="concept-name">Autoencoders</h4>
+        <p class="concept-brief">Unsupervised representation learning</p>
+      </a>
+      <a href="/concepts/generative-models/" class="concept-card fade-in">
+        <div class="concept-icon">&#x2728;</div>
+        <h4 class="concept-name">Generative Models</h4>
+        <p class="concept-brief">Creating new data distributions</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- LEARNING PATHS -->
+  <section>
+    <h2 class="section-title">Choose Your Path</h2>
+    <p class="section-subtitle">
+      Structured learning journeys from mathematical foundations to cutting-edge research.
+    </p>
+    <div class="paths-grid">
+      <a href="/paths/foundations/" class="path-card fade-in">
+        <span class="path-level">Beginner</span>
+        <h3 class="path-title">Foundations Path</h3>
+        <p class="path-desc">
+          Start with mathematical prerequisites and machine learning basics. Perfect for those new to the field or refreshing core concepts.
+        </p>
+        <p class="path-meta">Part I &middot; 5 Chapters &middot; Math Focus</p>
+      </a>
+      <a href="/paths/modern-deep-learning/" class="path-card fade-in">
+        <span class="path-level">Intermediate</span>
+        <h3 class="path-title">Modern Deep Learning</h3>
+        <p class="path-desc">
+          Dive into practical deep learning with feedforward networks, CNNs, RNNs, and real-world application methodologies.
+        </p>
+        <p class="path-meta">Part II &middot; 7 Chapters &middot; Practice Focus</p>
+      </a>
+      <a href="/paths/research-frontiers/" class="path-card fade-in">
+        <span class="path-level">Advanced</span>
+        <h3 class="path-title">Research Frontiers</h3>
+        <p class="path-desc">
+          Explore the cutting edge: autoencoders, representation learning, probabilistic models, and deep generative models.
+        </p>
+        <p class="path-meta">Part III &middot; 8 Chapters &middot; Theory Focus</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <h2>Ready to Master Deep Learning?</h2>
+    <p>Transform your understanding of artificial intelligence and neural computation.</p>
+    <a href="/read/side-by-side/01-introduction/" class="btn-primary">Start Your Journey</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>A dual learning companion for <a href="https://www.deeplearningbook.org/">Deep Learning</a> by Ian Goodfellow, Yoshua Bengio, and Aaron Courville</p>
+    <p style="margin-top: 0.5rem; font-size: 0.75rem;">MIT Press &middot; 2016</p>
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

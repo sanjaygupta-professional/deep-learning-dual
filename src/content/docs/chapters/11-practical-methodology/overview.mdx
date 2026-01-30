@@ -1,0 +1,137 @@
+---
+title: Chapter 11 - Practical Methodology
+description: Real-world deep learning workflow including debugging, hyperparameter tuning, data preprocessing, and model selection strategies.
+---
+
+# Chapter 11: Practical Methodology
+
+## Overview
+
+Successfully applying deep learning requires more than knowing algorithms—it demands a systematic approach to problem-solving. This chapter provides a practical framework for debugging models, tuning hyperparameters, and building effective deep learning systems.
+
+## Deep Learning Workflow
+
+```mermaid
+flowchart TD
+    A["Define Problem"] --> B["Collect Data"]
+    B --> C["Design Baseline"]
+    C --> D["Train Initial Model"]
+    D --> E{"Performance OK?"}
+
+    E -->|"Underfitting"| F["Increase Capacity"]
+    E -->|"Overfitting"| G["Add Regularization"]
+    E -->|"Training Issues"| H["Debug/Fix Bugs"]
+    E -->|"Good"| I["Optimize/Tune"]
+
+    F --> D
+    G --> D
+    H --> D
+    I --> J["Evaluate on Test"]
+
+    style D fill:#4f46e5,color:#fff
+    style J fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **Baseline Establishment**: Simple models for comparison
+- **Debugging Strategies**: When performance is unexpectedly poor
+- **Hyperparameter Tuning**: Systematic search strategies
+- **Data Preprocessing**: Normalization, augmentation, cleaning
+- **Model Selection**: Choosing architecture for the task
+- **Production Deployment**: Inference optimization, monitoring
+
+## Debugging Checklist
+
+```mermaid
+flowchart TD
+    A["Model Not Learning"] --> B["Check Loss"]
+    B --> C["Is loss decreasing?"]
+    C -->|"No"| D["Check Gradients"]
+    C -->|"Yes"| E["Check Overfitting"]
+
+    D --> D1["Vanishing?"]
+    D --> D2["Exploding?"]
+    D1 --> D3["Bad init/activation"]
+    D2 --> D4["Gradient clipping"]
+
+    E -->|"Yes"| E1["More regularization"]
+    E -->|"No"| E2["Need more capacity"]
+
+    F["Visualize
+Activations"] --> F1["Dead ReLUs?"]
+    F --> F2["Saturated units?"]
+
+    style A fill:#ef4444,color:#fff
+```
+
+## Hyperparameter Tuning Strategy
+
+| Stage | What to Tune | Approach |
+|-------|--------------|----------|
+| First | Learning rate | Log scale search |
+| Second | Batch size, momentum | Grid or random |
+| Third | Network depth/width | Architecture search |
+| Fourth | Regularization | Coarse to fine |
+
+## Practical Tips
+
+```mermaid
+flowchart LR
+    A["Best Practices"] --> B["Start Simple"]
+    A --> C["Monitor Everything"]
+    A --> D["Visualize Often"]
+    A --> E["Version Control"]
+
+    B --> B1["Small network
+first"]
+    C --> C1["Loss curves
+gradients"]
+    D --> D1["Data samples
+predictions"]
+    E --> E1["Code + configs
++ results"]
+
+    F["Common Pitfalls"] --> F1["Data leakage"]
+    F --> F2["Test set tuning"]
+    F --> F3["Wrong preprocessing"]
+
+    style C fill:#4f46e5,color:#fff
+    style F fill:#ef4444,color:#fff
+```
+
+## Performance Optimization
+
+```mermaid
+flowchart TD
+    A["Speed Up Training"] --> B["Data Pipeline"]
+    A --> C["Mixed Precision"]
+    A --> D["Model Parallelism"]
+    A --> E["Gradient Accumulation"]
+
+    B --> B1["Prefetch
+Cache"]
+    C --> C1["FP16
+Tensor Cores"]
+    D --> D1["Multi-GPU
+Distribution"]
+    E --> E1["Large effective
+batch size"]
+
+    style A fill:#4f46e5,color:#fff
+```
+
+## Related Concepts
+
+- [Regularization](/concepts/regularization/) - Tuning regularization
+- [Optimization](/concepts/optimization/) - Hyperparameter choices
+- [Machine Learning Basics](/chapters/05-ml-basics/overview/) - Validation strategies
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 11 - Practical Methodology](/read/11-practical-methodology) |
+| ↔️ Read Side-by-Side | [Chapter 11 - Side by Side](/side-by-side/11-practical-methodology) |
+| ⬅️ Previous | [Chapter 10 - Sequence Modeling](/chapters/10-rnn/overview/) |
+| ➡️ Next | [Chapter 12 - Applications](/chapters/12-applications/overview/) |

@@ -1,0 +1,110 @@
+---
+title: Chapter 3 - Probability and Information Theory
+description: Probability theory, common distributions, Bayes' rule, and information theory concepts essential for understanding deep learning uncertainty and learning objectives.
+---
+
+# Chapter 3: Probability and Information Theory
+
+## Overview
+
+Probability theory provides the mathematical framework for reasoning under uncertainty—a fundamental aspect of machine learning. This chapter covers probability fundamentals, common distributions, and information theory concepts that underpin deep learning objectives.
+
+## Probability Foundations
+
+```mermaid
+flowchart TD
+    A["Probability Theory"] --> B["Discrete Variables"]
+    A --> C["Continuous Variables"]
+
+    B --> D["Probability Mass Function
+PMF"]
+    C --> E["Probability Density Function
+PDF"]
+
+    A --> F["Key Operations"]
+    F --> G["Marginalization"]
+    F --> H["Conditioning"]
+    F --> I["Chain Rule"]
+    F --> J["Bayes Rule"]
+
+    K["Random Variables"] --> L["Expectation"]
+    L --> M["Variance"]
+    M --> N["Covariance"]
+
+    style A fill:#4f46e5,color:#fff
+    style J fill:#10b981,color:#fff
+```
+
+## Key Themes
+
+- **Reasoning Under Uncertainty**: Probability as the logic of science
+- **Common Distributions**: Bernoulli, Multinoulli, Gaussian, Exponential, and their applications
+- **Bayesian vs Frequentist**: Different interpretations of probability
+- **Information Theory**: Measuring uncertainty with entropy and KL divergence
+- **Structured Probabilistic Models**: Efficient representation of complex distributions
+
+## Information Theory Pipeline
+
+```mermaid
+flowchart LR
+    A["Entropy
+H(X)"] --> B["Joint Entropy
+H(X,Y)"]
+    A --> C["Conditional Entropy
+H(Y given X)"]
+
+    A --> D["KL Divergence
+D_KL(P||Q)"]
+    C --> E["Mutual Information
+I(X;Y)"]
+
+    D --> F["Cross-Entropy Loss"]
+    F --> G["Maximum Likelihood"]
+
+    style F fill:#4f46e5,color:#fff
+    style G fill:#10b981,color:#fff
+```
+
+## Common Distributions in Deep Learning
+
+| Distribution | Use Case | Example |
+|--------------|----------|---------|
+| Bernoulli | Binary outcomes | Binary classification |
+| Multinoulli/Categorical | Multi-class | Softmax output |
+| Gaussian | Continuous values | Regression, noise model |
+| Laplace | Robust regression | L1 regularization |
+| Dirichlet | Distribution over distributions | Topic models |
+
+## Applications in Deep Learning
+
+```mermaid
+flowchart TD
+    A["Probability and Information Theory"] --> B["Maximum Likelihood Estimation"]
+    A --> C["Bayesian Neural Networks"]
+    A --> D["Variational Inference"]
+    A --> E["Generative Models"]
+
+    B --> B1["Cross-Entropy Loss"]
+    C --> C1["Uncertainty Quantification"]
+    D --> D1["ELBO Objective"]
+    E --> E1["VAEs, Diffusion Models"]
+
+    style A fill:#4f46e5,color:#fff
+    style B1 fill:#f59e0b,color:#000
+    style D1 fill:#f59e0b,color:#000
+```
+
+## Related Concepts
+
+- [Machine Learning Basics](/chapters/05-ml-basics/overview/) - Applies probability to learning
+- [Generative Models](/concepts/generative-models/) - Built on probabilistic foundations
+- [Autoencoders](/concepts/autoencoders/) - VAEs use KL divergence
+
+## Chapter Navigation
+
+| Action | Link |
+|--------|------|
+| 📖 Read Original | [Chapter 3 - Probability](/read/03-probability) |
+| ↔️ Read Side-by-Side | [Chapter 3 - Side by Side](/side-by-side/03-probability) |
+| ⬅️ Previous | [Chapter 2 - Linear Algebra](/chapters/02-linear-algebra/overview/) |
+| ➡️ Next | [Chapter 4 - Numerical Computation](/chapters/04-numerical-computation/overview/) |
